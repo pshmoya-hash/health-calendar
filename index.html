@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#10b981">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="음주운동캘린더">
-<title>성호의 음주 운동 캘린더</title>
+<title>성호의 목표 캘린더</title>
 <style>
 :root{--bg:#f3f6f9;--card:#fff;--sub:#f8fafc;--txt:#111827;--muted:#64748b;--bd:#e2e8f0;--pri:#10b981;--pri-s:#ecfdf5;--pri-d:#059669;--org:#f97316;--org-s:#fff7ed;--red:#ef4444;--red-s:#fef2f2;--blu:#3b82f6;--blu-s:#eff6ff;--sh:0 4px 16px rgba(15,23,42,.06);--nav:68px}
 body.dark{--bg:#0f172a;--card:#1e293b;--sub:#0f172a;--txt:#f1f5f9;--muted:#94a3b8;--bd:#334155;--pri:#34d399;--pri-s:rgba(16,185,129,.16);--pri-d:#10b981;--org:#fb923c;--org-s:rgba(249,115,22,.16);--red:#f87171;--red-s:rgba(239,68,68,.16);--blu:#60a5fa;--blu-s:rgba(59,130,246,.16);--sh:0 4px 16px rgba(0,0,0,.35)}
@@ -51,11 +51,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .dbox{margin-top:10px;background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:9px}
 .dbox.hid{display:none}
 .drow{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dnm{font-size:14px;font-weight:700}
-.stp{display:flex;align-items:center;gap:6px}
+.dnm{font-size:13.5px;font-weight:700;white-space:nowrap}
+.dml{font-size:11.5px;font-weight:600;color:var(--muted)}
+.stp{display:flex;align-items:center;gap:5px}
 .stpb{width:32px;height:32px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--txt);font-size:18px;font-weight:700;cursor:pointer}
-.dinp{width:58px;height:32px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--txt);text-align:center;font-size:14px;font-weight:700}
-.dtot{margin-top:4px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--bd)}
+.dinp{width:54px;height:32px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--txt);text-align:center;font-size:14px;font-weight:700}
+.dtot{margin-top:4px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd)}
 .dtot.mod{background:var(--org-s);border-color:var(--org);color:var(--org)}.dtot.hvy{background:var(--red-s);border-color:var(--red);color:var(--red)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{padding:6px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--sub);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
@@ -130,7 +131,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (키 없을 때)</button>
       </div>
       <p class="hlp">원클릭 분석은 설정 탭에 Gemini API 키를 저장하면 동작합니다. 키가 없다면 프롬프트를 복사해 제미나이에 붙여넣으세요.</p>
-      <div class="aibox" id="aiOut">분석 버튼을 누르면 주종별 음주 패턴, 운동·식단 현황, 일기 기반 심리 상태와 맞춤 조언을 정리해 드립니다.</div>
+      <div class="aibox" id="aiOut">분석 버튼을 누르면 주종·용량별 음주 패턴, 운동·식단 현황, 일기 기반 심리 상태와 맞춤 조언을 정리해 드립니다.</div>
     </div>
   </section>
 
@@ -180,8 +181,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         <button type="button" class="sbtn" id="drinkBtn">🍺 음주</button>
       </div>
       <div class="dbox hid" id="drinkBox">
-        <div class="drow"><span class="dnm">🍶 소주</span><div class="stp"><button type="button" class="stpb" data-k="soju" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-soju" value="0"><span>병</span><button type="button" class="stpb" data-k="soju" data-d="0.5">+</button></div></div>
-        <div class="drow"><span class="dnm">🍺 맥주</span><div class="stp"><button type="button" class="stpb" data-k="beer" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-beer" value="0"><span>병</span><button type="button" class="stpb" data-k="beer" data-d="0.5">+</button></div></div>
+        <div class="drow"><span class="dnm">🍶 소주 <span class="dml">(360ml)</span></span><div class="stp"><button type="button" class="stpb" data-k="soju360" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-soju360" value="0"><span>병</span><button type="button" class="stpb" data-k="soju360" data-d="0.5">+</button></div></div>
+        <div class="drow"><span class="dnm">🍶 소주 <span class="dml">(640ml)</span></span><div class="stp"><button type="button" class="stpb" data-k="soju640" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-soju640" value="0"><span>병</span><button type="button" class="stpb" data-k="soju640" data-d="0.5">+</button></div></div>
+        <div class="drow"><span class="dnm">🍺 맥주 <span class="dml">(500ml)</span></span><div class="stp"><button type="button" class="stpb" data-k="beer" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-beer" value="0"><span>병</span><button type="button" class="stpb" data-k="beer" data-d="0.5">+</button></div></div>
         <div class="drow"><span class="dnm">🥣 막걸리</span><div class="stp"><button type="button" class="stpb" data-k="makgeolli" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-makgeolli" value="0"><span>병</span><button type="button" class="stpb" data-k="makgeolli" data-d="0.5">+</button></div></div>
         <div class="drow"><span class="dnm">🍷 와인</span><div class="stp"><button type="button" class="stpb" data-k="wine" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-wine" value="0"><span>병</span><button type="button" class="stpb" data-k="wine" data-d="0.5">+</button></div></div>
         <div class="drow"><span class="dnm">🥃 양주/기타</span><div class="stp"><button type="button" class="stpb" data-k="etc" data-d="-0.5">−</button><input type="number" step="0.5" min="0" class="dinp" id="d-etc" value="0"><span>병</span><button type="button" class="stpb" data-k="etc" data-d="0.5">+</button></div></div>
@@ -234,22 +236,47 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 (function(){
   var SKEY='seongho_health_calendar_v2', AKEY='seongho_gemini_api_key', TKEY='seongho_calendar_theme';
   var DRINKS=[
-    {k:'soju',l:'소주',e:'🍶',c:''},
-    {k:'beer',l:'맥주',e:'🍺',c:'o'},
-    {k:'makgeolli',l:'막걸리',e:'🥣',c:'b'},
-    {k:'wine',l:'와인',e:'🍷',c:'r'},
-    {k:'etc',l:'양주/기타',e:'🥃',c:'o'}
+    {k:'soju360',l:'소주(360ml)',e:'🍶',c:'',ml:360,w:1},
+    {k:'soju640',l:'소주(640ml)',e:'🍶',c:'r',ml:640,w:1.8},
+    {k:'beer',l:'맥주(500ml)',e:'🍺',c:'o',ml:500,w:1},
+    {k:'makgeolli',l:'막걸리',e:'🥣',c:'b',ml:0,w:1},
+    {k:'wine',l:'와인',e:'🍷',c:'r',ml:0,w:1},
+    {k:'etc',l:'양주/기타',e:'🥃',c:'o',ml:0,w:1}
   ];
   var $=function(id){return document.getElementById(id);};
   var r1=function(n){return Math.round((Number(n)||0)*10)/10;};
   var fmt=function(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');};
   var now=new Date(), vy=now.getFullYear(), vm=now.getMonth(), selDate=null, stMode='month', aiMode='week', tmr;
-  var ms={drinking:false,drinks:{soju:0,beer:0,makgeolli:0,wine:0,etc:0},exercise:false,tags:[],meal:'usual'};
+  function emptyDrinks(){return {soju360:0,soju640:0,beer:0,makgeolli:0,wine:0,etc:0};}
+  function normDrinks(dr){
+    var o=emptyDrinks();
+    if(!dr)return o;
+    o.soju360=r1(dr.soju360!==undefined?dr.soju360:(dr.soju||0));
+    o.soju640=r1(dr.soju640||0);
+    o.beer=r1(dr.beer||0);
+    o.makgeolli=r1(dr.makgeolli||0);
+    o.wine=r1(dr.wine||0);
+    o.etc=r1(dr.etc||0);
+    return o;
+  }
+  var ms={drinking:false,drinks:emptyDrinks(),exercise:false,tags:[],meal:'usual'};
 
   function load(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}');}catch(e){return {};}}
   function save(d){try{localStorage.setItem(SKEY,JSON.stringify(d));}catch(e){}}
-  function totB(dr){if(!dr)return 0;return r1((+dr.soju||0)+(+dr.beer||0)+(+dr.makgeolli||0)+(+dr.wine||0)+(+dr.etc||0));}
-  function drText(dr){return DRINKS.filter(function(x){return (+dr[x.k]||0)>0;}).map(function(x){return x.l+' '+r1(dr[x.k])+'병';}).join(', ');}
+  function totB(dr){
+    var n=normDrinks(dr), s=0;
+    DRINKS.forEach(function(x){s+=n[x.k];});
+    return r1(s);
+  }
+  function effB(dr){
+    var n=normDrinks(dr), s=0;
+    DRINKS.forEach(function(x){s+=n[x.k]*x.w;});
+    return r1(s);
+  }
+  function drText(dr){
+    var n=normDrinks(dr);
+    return DRINKS.filter(function(x){return n[x.k]>0;}).map(function(x){return x.l+' '+n[x.k]+'병';}).join(', ');
+  }
   function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){el.classList.remove('on');},2200);}
 
   function renderCal(){
@@ -269,9 +296,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       if(ds===tod)c.classList.add('tod');
       var r=rec[ds], b='', t='';
       if(r){
-        var tb=r.drinking?totB(r.drinks):0;
+        var tb=r.drinking?totB(r.drinks):0, eb=r.drinking?effB(r.drinks):0;
         if(!r.drinking||tb===0)b+='<span>🟢</span>';
-        else if(tb<3){b+='<span>🟠</span>';t='<div class="btag mod">'+tb+'병</div>';}
+        else if(eb<3){b+='<span>🟠</span>';t='<div class="btag mod">'+tb+'병</div>';}
         else{b+='<span>🔴</span>';t='<div class="btag hvy">'+tb+'병</div>';}
         if(r.exercise)b+='<span>💪</span>';
         if(r.mealType==='gathering'||r.mealType==='dinner')b+='<span>🍽️</span>';
@@ -284,11 +311,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   }
 
   function updateDrinkSummary(){
-    var t=ms.drinking?totB(ms.drinks):0, bg=$('mBadge'), bar=$('dTotBar');
-    $('dTotTxt').textContent=t+'병';
+    var t=ms.drinking?totB(ms.drinks):0, e=ms.drinking?effB(ms.drinks):0, bg=$('mBadge'), bar=$('dTotBar');
+    $('dTotTxt').textContent=(ms.drinks.soju640>0&&t>0)?(t+'병 (환산 '+e+'병)'):(t+'병');
     bar.className='dtot';
     if(!ms.drinking||t===0){bg.textContent='🟢 금주';bg.style.color='var(--pri-d)';}
-    else if(t<3){bg.textContent='🟠 음주 ('+t+'병)';bg.style.color='var(--org)';bar.classList.add('mod');}
+    else if(e<3){bg.textContent='🟠 음주 ('+t+'병)';bg.style.color='var(--org)';bar.classList.add('mod');}
     else{bg.textContent='🔴 과음 ('+t+'병)';bg.style.color='var(--red)';bar.classList.add('hvy');}
   }
 
@@ -316,7 +343,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     var r=load()[ds];
     ms={
       drinking:r?!!r.drinking:false,
-      drinks:r&&r.drinks?{soju:r1(r.drinks.soju),beer:r1(r.drinks.beer),makgeolli:r1(r.drinks.makgeolli),wine:r1(r.drinks.wine),etc:r1(r.drinks.etc)}:{soju:0,beer:0,makgeolli:0,wine:0,etc:0},
+      drinks:r&&r.drinks?normDrinks(r.drinks):emptyDrinks(),
       exercise:r?!!r.exercise:false,
       tags:r&&Array.isArray(r.exerciseTags)?r.exerciseTags.slice():[],
       meal:r&&r.mealType?r.mealType:'usual'
@@ -345,14 +372,14 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 
   function renderStats(){
     var arr=getPeriod(stMode), sob=0, drk=0, hvy=0, ex=0, tot=0;
-    var sum={soju:0,beer:0,makgeolli:0,wine:0,etc:0}, ml={usual:0,gathering:0,dinner:0};
+    var sum=emptyDrinks(), ml={usual:0,gathering:0,dinner:0};
     $('stLabel').textContent=stMode==='week'?'📊 최근 7일 요약':'📊 '+vy+'년 '+(vm+1)+'월 요약';
     arr.forEach(function(r){
-      var tb=r.drinking?totB(r.drinks):0;
+      var nd=normDrinks(r.drinks), tb=r.drinking?totB(nd):0, eb=r.drinking?effB(nd):0;
       if(!r.drinking||tb===0)sob++;
       else{
-        drk++;if(tb>=3)hvy++;tot=r1(tot+tb);
-        DRINKS.forEach(function(x){sum[x.k]=r1(sum[x.k]+(r.drinks&&r.drinks[x.k]?+r.drinks[x.k]:0));});
+        drk++;if(eb>=3)hvy++;tot=r1(tot+tb);
+        DRINKS.forEach(function(x){sum[x.k]=r1(sum[x.k]+nd[x.k]);});
       }
       if(r.exercise)ex++;
       if(ml[r.mealType]!==undefined)ml[r.mealType]++;
@@ -362,10 +389,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       '<div class="sbox"><div class="lb">🍺 음주 / 🔴 과음</div><div class="vl" style="color:var(--org)">'+drk+'일 <span style="font-size:14px;color:var(--red)">('+hvy+'일)</span></div></div>'+
       '<div class="sbox"><div class="lb">🍾 총 음주량</div><div class="vl">'+tot+'병</div></div>'+
       '<div class="sbox"><div class="lb">💪 운동 일수</div><div class="vl" style="color:var(--blu)">'+ex+'일</div></div>';
-    var mx=Math.max(1,sum.soju,sum.beer,sum.makgeolli,sum.wine,sum.etc);
+    var mx=Math.max(1,sum.soju360,sum.soju640,sum.beer,sum.makgeolli,sum.wine,sum.etc);
     $('stDrinks').innerHTML=DRINKS.map(function(x){
       var v=sum[x.k], w=tot>0?Math.round(v/mx*100):0;
-      return '<div><div class="btop"><span>'+x.e+' '+x.l+'</span><span>'+v+'병</span></div><div class="btrk"><div class="bfil '+x.c+'" style="width:'+w+'%"></div></div></div>';
+      var vol=(x.ml&&v>0)?' ('+Math.round(v*x.ml).toLocaleString()+'ml)':'';
+      return '<div><div class="btop"><span>'+x.e+' '+x.l+'</span><span>'+v+'병'+vol+'</span></div><div class="btrk"><div class="bfil '+x.c+'" style="width:'+w+'%"></div></div></div>';
     }).join('');
     var mt=Math.max(1,ml.usual+ml.gathering+ml.dinner);
     $('stMeals').innerHTML=[['🏠 일반식',ml.usual,''],['🍽️ 모임',ml.gathering,'o'],['🍻 회식',ml.dinner,'r']].map(function(m){
@@ -385,10 +413,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       var ms2=(mp[r.mealType]||'일반식')+(r.mealMemo?' - '+r.mealMemo:'');
       return '- '+r.date+' | '+ds+' | '+exs+' | 식단: '+ms2+' | 일기: '+(r.diary||'없음');
     });
-    return '다음은 나의 '+pName+' 음주·운동·식단·일기 기록이야.\n건강 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종별 음주 패턴 및 과음 위험도\n2. 운동·식단 밸런스\n3. 일기 기반 심리 상태 점검\n4. 다음 주 실천 팁 3가지\n\n[기록]\n'+lines.join('\n');
+    return '다음은 나의 '+pName+' 음주·운동·식단·일기 기록이야.\n건강 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종·용량별 음주 패턴 및 과음 위험도\n2. 운동·식단 밸런스\n3. 일기 기반 심리 상태 점검\n4. 다음 주 실천 팁 3가지\n\n[기록]\n'+lines.join('\n');
   }
 
-  // 이벤트 연결
   $('themeBtn').onclick=function(){
     var dk=document.body.classList.toggle('dark');
     try{localStorage.setItem(TKEY,dk?'dark':'light');}catch(e){}
@@ -410,7 +437,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   $('jump2027Btn').onclick=function(){vy=2027;vm=0;renderCal();};
   $('closeBtn').onclick=function(){$('modal').classList.remove('open');};
   $('modal').onclick=function(e){if(e.target.id==='modal')$('modal').classList.remove('open');};
-  $('soberBtn').onclick=function(){ms.drinking=false;ms.drinks={soju:0,beer:0,makgeolli:0,wine:0,etc:0};syncModal();};
+  $('soberBtn').onclick=function(){ms.drinking=false;ms.drinks=emptyDrinks();syncModal();};
   $('drinkBtn').onclick=function(){ms.drinking=true;syncModal();};
   document.querySelectorAll('.stpb').forEach(function(b){
     b.onclick=function(){
@@ -443,7 +470,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     var tb=totB(ms.drinks), drk=ms.drinking&&tb>0, rec=load();
     rec[selDate]={
       drinking:drk,
-      drinks:drk?Object.assign({},ms.drinks):{soju:0,beer:0,makgeolli:0,wine:0,etc:0},
+      drinks:drk?Object.assign({},ms.drinks):emptyDrinks(),
       exercise:ms.exercise,
       exerciseTags:ms.exercise?ms.tags.slice():[],
       exerciseMemo:ms.exercise?$('exMemo').value.trim():'',
