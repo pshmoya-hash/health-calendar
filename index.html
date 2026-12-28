@@ -19,9 +19,10 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .wrap{max-width:540px;margin:0 auto;padding:14px}
 .tab{display:none}.tab.on{display:block}
 .card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh);border:1px solid var(--bd);margin-bottom:14px}
-.cal-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.arr{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--sub);color:var(--txt);font-size:16px;font-weight:700;cursor:pointer}
-.cal-ti{font-size:20px;font-weight:800}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cal-nav{display:flex;align-items:center;gap:10px}
+.arr{width:34px;height:34px;border-radius:10px;border:1px solid var(--bd);background:var(--sub);color:var(--txt);font-size:16px;font-weight:700;cursor:pointer;flex-shrink:0}
+.cal-ti{font-size:19px;font-weight:800}
 .chips{display:flex;gap:8px;margin-bottom:12px}
 .chip{padding:7px 13px;border-radius:10px;border:1px solid var(--bd);background:var(--sub);color:var(--txt);font-size:13px;font-weight:700;cursor:pointer}
 .chip.acc{background:var(--pri-s);border-color:var(--pri);color:var(--pri-d)}
@@ -35,15 +36,15 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .bdg{display:flex;flex-wrap:wrap;gap:2px;font-size:11px;margin-top:3px}
 .btag{font-size:10px;font-weight:700;padding:1px 4px;border-radius:6px;text-align:center;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btag.mod{background:var(--org-s);color:var(--org)}.btag.hvy{background:var(--red-s);color:var(--red)}
-.nav{position:fixed;left:0;right:0;bottom:0;height:var(--nav);background:var(--card);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);z-index:60}
-.nbtn{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;cursor:pointer}
-.nbtn span:first-child{font-size:21px;line-height:1}.nbtn.on{color:var(--pri-d);background:var(--pri-s)}
+.nav{position:fixed;left:0;right:0;bottom:0;height:var(--nav);background:var(--card);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);z-index:60}
+.nbtn{border:none;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;cursor:pointer;padding:0}
+.nbtn span:first-child{font-size:20px;line-height:1}.nbtn.on{color:var(--pri-d);background:var(--pri-s)}
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;display:none;align-items:flex-end;justify-content:center}.ov.open{display:flex}
-.sheet{width:100%;max-width:540px;max-height:90vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px 26px}
+.sheet{width:100%;max-width:540px;max-height:92vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 16px 26px}
 .sh-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
 .sh-ti{font-size:18px;font-weight:800}.xbtn{width:32px;height:32px;border-radius:50%;border:none;background:var(--sub);color:var(--txt);font-size:18px;cursor:pointer}
 .fg{margin-bottom:15px}.fl{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800;margin-bottom:8px}
-.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.seg.t3{grid-template-columns:repeat(3,1fr)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .sbtn{padding:11px 8px;border-radius:12px;border:1.5px solid var(--bd);background:var(--sub);color:var(--muted);font-size:14px;font-weight:700;cursor:pointer}
 .sbtn.g{border-color:var(--pri);background:var(--pri-s);color:var(--pri-d)}
 .sbtn.o{border-color:var(--org);background:var(--org-s);color:var(--org)}
@@ -58,21 +59,39 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .dinp{width:54px;height:32px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--txt);text-align:center;font-size:14px;font-weight:700}
 .dtot{margin-top:4px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd)}
 .dtot.mod{background:var(--org-s);border-color:var(--org);color:var(--org)}.dtot.hvy{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.meal-card{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.meal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.meal-lbl{font-size:13.5px;font-weight:800}
+.mseg{display:flex;gap:6px}
+.mbtn{padding:5px 10px;border-radius:9px;border:1.5px solid var(--bd);background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+.mbtn.u{border-color:var(--blu);background:var(--blu-s);color:var(--blu)}
+.mbtn.s{border-color:var(--org);background:var(--org-s);color:var(--org)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tag{padding:6px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--sub);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
 .tag.on{border-color:var(--pri);background:var(--pri-s);color:var(--pri-d)}
-.inp,.txt{width:100%;border-radius:12px;border:1px solid var(--bd);background:var(--sub);color:var(--txt);padding:10px 12px;font-size:14px;font-family:inherit;margin-top:8px}
-.txt{min-height:88px;resize:vertical;line-height:1.5}
-.brow{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px}
+.inp,.txt{width:100%;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--txt);padding:10px 12px;font-size:14px;font-family:inherit;margin-top:8px}
+.meal-card .inp{margin-top:0;padding:8px 10px;font-size:13.5px}
+.txt{min-height:84px;resize:vertical;line-height:1.5;background:var(--sub)}
+.brow{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
 .btn{padding:13px 14px;border-radius:14px;border:none;font-size:15px;font-weight:800;cursor:pointer;width:100%}
 .btn.p{background:var(--pri);color:#fff}.btn.d{background:var(--red-s);color:var(--red);border:1px solid var(--red)}.btn.s{background:var(--sub);color:var(--txt);border:1px solid var(--bd)}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sbox{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:12px}
-.sbox .lb{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}.sbox .vl{font-size:20px;font-weight:800}
+.sbox .lb{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}.sbox .vl{font-size:19px;font-weight:800}
 .blist{display:flex;flex-direction:column;gap:10px}
 .btop{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px}
 .btrk{height:10px;border-radius:999px;background:var(--sub);border:1px solid var(--bd);overflow:hidden}
 .bfil{height:100%;border-radius:999px;background:var(--pri)}.bfil.o{background:var(--org)}.bfil.b{background:var(--blu)}.bfil.r{background:var(--red)}
+.bfield label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.bfield .inp{margin-top:0;background:var(--sub);font-weight:700}
+.bh-item{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer}
+.bh-item.cur{border-color:var(--pri);background:var(--pri-s)}
+.bh-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin-bottom:6px}
+.bh-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px}
+.bh-v{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}
+.bh-v .k{color:var(--muted);font-size:11px;font-weight:700}.bh-v .n{font-size:13.5px;font-weight:800;margin-top:2px}
+.diff{font-size:11px;font-weight:700;margin-left:3px}
+.diff.up{color:var(--red)}.diff.dn{color:var(--blu)}.diff.ok{color:var(--pri-d)}
 .aibox{margin-top:14px;background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:14px;font-size:14px;line-height:1.65;white-space:pre-wrap}
 .st{font-size:16px;font-weight:800;margin:0 0 12px}.hlp{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translateX(-50%) translateY(20px);background:rgba(15,23,42,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap}
@@ -86,12 +105,15 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 </header>
 
 <main class="wrap">
+  <!-- 1. 달력 -->
   <section id="tab-calendar" class="tab on">
     <div class="card">
       <div class="cal-top">
-        <button class="arr" id="prevBtn">‹</button>
-        <div class="cal-ti" id="calTitle"></div>
-        <button class="arr" id="nextBtn">›</button>
+        <div class="cal-nav">
+          <button class="arr" id="prevBtn">‹</button>
+          <div class="cal-ti" id="calTitle"></div>
+          <button class="arr" id="nextBtn">›</button>
+        </div>
       </div>
       <div class="chips">
         <button class="chip" id="todayBtn">오늘</button>
@@ -106,6 +128,39 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     </div>
   </section>
 
+  <!-- 2. 주간 체성분 -->
+  <section id="tab-body" class="tab">
+    <div class="card">
+      <h2 class="st">⚖️ 주간 몸무게·체성분 기록</h2>
+      <div class="cal-top" style="margin-bottom:10px">
+        <div class="cal-nav">
+          <button class="arr" id="prevWkBtn">‹</button>
+          <div class="cal-ti" id="wkTitle" style="font-size:15.5px"></div>
+          <button class="arr" id="nextWkBtn">›</button>
+        </div>
+        <button class="chip acc" id="thisWkBtn" style="padding:6px 10px;font-size:12px">이번 주</button>
+      </div>
+
+      <div class="sgrid" style="margin-bottom:10px">
+        <div class="bfield"><label>몸무게 (kg)</label><input type="number" step="0.1" min="0" class="inp" id="bwWeight" placeholder="예: 78.5"></div>
+        <div class="bfield"><label>골격근량 (kg)</label><input type="number" step="0.1" min="0" class="inp" id="bwMuscle" placeholder="예: 34.2"></div>
+        <div class="bfield"><label>체지방량 (kg)</label><input type="number" step="0.1" min="0" class="inp" id="bwFatKg" placeholder="예: 18.0"></div>
+        <div class="bfield"><label>체지방률 (%)</label><input type="number" step="0.1" min="0" max="100" class="inp" id="bwFatPct" placeholder="자동 계산/직접 입력"></div>
+      </div>
+      <input type="text" class="inp" id="bwMemo" placeholder="인바디/컨디션 메모 (선택)" style="background:var(--sub);margin-top:0">
+      <div class="brow">
+        <button type="button" class="btn d" id="delBodyBtn">삭제</button>
+        <button type="button" class="btn p" id="saveBodyBtn">주간 체성분 저장</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="st">📈 주차별 변화 기록</h2>
+      <div class="blist" id="bodyList"></div>
+    </div>
+  </section>
+
+  <!-- 3. 통계 -->
   <section id="tab-stats" class="tab">
     <div class="card">
       <div class="seg" style="margin-bottom:14px">
@@ -116,9 +171,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       <div class="sgrid" id="stGrid"></div>
     </div>
     <div class="card"><h2 class="st">🍾 주종별 음주량</h2><div class="blist" id="stDrinks"></div></div>
-    <div class="card"><h2 class="st">🍽️ 식단 유형 통계</h2><div class="blist" id="stMeals"></div></div>
+    <div class="card"><h2 class="st">🍽️ 끼니·식단 통계</h2><div class="blist" id="stMeals"></div></div>
+    <div class="card"><h2 class="st">⚖️ 최근 체성분 요약</h2><div id="stBodyBox"></div></div>
   </section>
 
+  <!-- 4. AI 분석 -->
   <section id="tab-ai" class="tab">
     <div class="card">
       <h2 class="st">🤖 제미나이 AI 건강·심리 분석</h2>
@@ -130,15 +187,16 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         <button class="btn p" id="runAiBtn">✨ 원클릭 AI 분석 실행</button>
         <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (키 없을 때)</button>
       </div>
-      <p class="hlp">원클릭 분석은 설정 탭에 Gemini API 키를 저장하면 동작합니다. 키가 없다면 프롬프트를 복사해 제미나이에 붙여넣으세요.</p>
-      <div class="aibox" id="aiOut">분석 버튼을 누르면 주종·용량별 음주 패턴, 운동·식단 현황, 일기 기반 심리 상태와 맞춤 조언을 정리해 드립니다.</div>
+      <p class="hlp">아침·점심·저녁 식단, 주종별 음주량, 운동, 주간 체성분(몸무게·체지방·골격근량), 일기를 종합 분석합니다.</p>
+      <div class="aibox" id="aiOut">분석 버튼을 누르면 끼니별 식단, 주종별 음주 패턴, 체성분 변화, 심리 상태와 맞춤 조언을 정리해 드립니다.</div>
     </div>
   </section>
 
+  <!-- 5. 설정 -->
   <section id="tab-settings" class="tab">
     <div class="card">
       <h2 class="st">🔑 Gemini API 키 설정</h2>
-      <input type="password" class="inp" id="apiKeyInp" placeholder="AIza... 로 시작하는 API 키 입력" style="margin-top:0">
+      <input type="password" class="inp" id="apiKeyInp" placeholder="AIza... 로 시작하는 API 키 입력" style="margin-top:0;background:var(--sub)">
       <div class="brow" style="margin-top:10px">
         <button class="btn s" id="clearKeyBtn">삭제</button>
         <button class="btn p" id="saveKeyBtn">키 저장</button>
@@ -148,7 +206,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     <div class="card">
       <h2 class="st">💾 데이터 백업 및 복원</h2>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <button class="btn s" id="exportBtn">⬇️ 기록 백업 파일 저장 (.json)</button>
+        <button class="btn s" id="exportBtn">⬇️ 전체 기록 백업 파일 저장 (.json)</button>
         <button class="btn s" id="importBtn">⬆️ 백업 파일 불러오기</button>
         <input type="file" id="importFile" accept=".json" style="display:none">
       </div>
@@ -162,11 +220,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 
 <nav class="nav">
   <button class="nbtn on" data-tab="calendar"><span>📅</span><span>달력</span></button>
+  <button class="nbtn" data-tab="body"><span>⚖️</span><span>체성분</span></button>
   <button class="nbtn" data-tab="stats"><span>📊</span><span>통계</span></button>
   <button class="nbtn" data-tab="ai"><span>🤖</span><span>AI 분석</span></button>
   <button class="nbtn" data-tab="settings"><span>⚙️</span><span>설정</span></button>
 </nav>
 
+<!-- 일자별 기록 모달 -->
 <div class="ov" id="modal">
   <div class="sheet">
     <div class="sh-hd">
@@ -205,18 +265,42 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
           <button type="button" class="tag" data-ex="스트레칭">스트레칭</button>
           <button type="button" class="tag" data-ex="자전거/등산">자전거/등산</button>
         </div>
-        <input type="text" class="inp" id="exMemo" placeholder="운동 시간이나 내용 메모">
+        <input type="text" class="inp" id="exMemo" placeholder="운동 시간이나 내용 메모" style="background:var(--sub)">
       </div>
     </div>
 
     <div class="fg">
-      <div class="fl"><span>🍽️ 식단 구분</span></div>
-      <div class="seg t3">
-        <button type="button" class="sbtn b" data-meal="usual">일반식</button>
-        <button type="button" class="sbtn" data-meal="gathering">모임</button>
-        <button type="button" class="sbtn" data-meal="dinner">회식</button>
+      <div class="fl"><span>🍽️ 끼니별 식단</span><span style="font-size:11.5px;color:var(--muted)">일반식 / 모임·회식</span></div>
+      <div class="meal-card">
+        <div class="meal-top">
+          <span class="meal-lbl">🌅 아침</span>
+          <div class="mseg">
+            <button type="button" class="mbtn" data-m="breakfast" data-v="usual">일반식</button>
+            <button type="button" class="mbtn" data-m="breakfast" data-v="social">모임/회식</button>
+          </div>
+        </div>
+        <input type="text" class="inp" id="m-breakfast" placeholder="아침 식단 입력 (거르면 비워두기)">
       </div>
-      <input type="text" class="inp" id="mealMemo" placeholder="주요 음식/안주 메모 (선택)">
+      <div class="meal-card">
+        <div class="meal-top">
+          <span class="meal-lbl">☀️ 점심</span>
+          <div class="mseg">
+            <button type="button" class="mbtn" data-m="lunch" data-v="usual">일반식</button>
+            <button type="button" class="mbtn" data-m="lunch" data-v="social">모임/회식</button>
+          </div>
+        </div>
+        <input type="text" class="inp" id="m-lunch" placeholder="점심 식단 입력 (예: 제육볶음, 샐러드)">
+      </div>
+      <div class="meal-card" style="margin-bottom:0">
+        <div class="meal-top">
+          <span class="meal-lbl">🌙 저녁</span>
+          <div class="mseg">
+            <button type="button" class="mbtn" data-m="dinner" data-v="usual">일반식</button>
+            <button type="button" class="mbtn" data-m="dinner" data-v="social">모임/회식</button>
+          </div>
+        </div>
+        <input type="text" class="inp" id="m-dinner" placeholder="저녁 식단·안주 입력 (예: 샤브샤브, 삼겹살)">
+      </div>
     </div>
 
     <div class="fg">
@@ -234,7 +318,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 
 <script>
 (function(){
-  var SKEY='seongho_health_calendar_v2', AKEY='seongho_gemini_api_key', TKEY='seongho_calendar_theme';
+  var SKEY='seongho_health_calendar_v2', BKEY='seongho_body_weekly_v1', AKEY='seongho_gemini_api_key', TKEY='seongho_calendar_theme';
   var DRINKS=[
     {k:'soju360',l:'소주(360ml)',e:'🍶',c:'',ml:360,w:1},
     {k:'soju640',l:'소주(640ml)',e:'🍶',c:'r',ml:640,w:1.8},
@@ -243,42 +327,63 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     {k:'wine',l:'와인',e:'🍷',c:'r',ml:0,w:1},
     {k:'etc',l:'양주/기타',e:'🥃',c:'o',ml:0,w:1}
   ];
+  var MEALS=[
+    {k:'breakfast',l:'아침',e:'🌅'},
+    {k:'lunch',l:'점심',e:'☀️'},
+    {k:'dinner',l:'저녁',e:'🌙'}
+  ];
   var $=function(id){return document.getElementById(id);};
   var r1=function(n){return Math.round((Number(n)||0)*10)/10;};
   var fmt=function(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');};
   var now=new Date(), vy=now.getFullYear(), vm=now.getMonth(), selDate=null, stMode='month', aiMode='week', tmr;
+
+  function getMonday(d){
+    var day=d.getDay(), diff=(day===0?-6:1-day);
+    return new Date(d.getFullYear(),d.getMonth(),d.getDate()+diff);
+  }
+  var curMon=getMonday(now);
+
   function emptyDrinks(){return {soju360:0,soju640:0,beer:0,makgeolli:0,wine:0,etc:0};}
+  function emptyMeals(){return {breakfast:{type:'',menu:''},lunch:{type:'',menu:''},dinner:{type:'',menu:''}};}
   function normDrinks(dr){
-    var o=emptyDrinks();
-    if(!dr)return o;
+    var o=emptyDrinks();if(!dr)return o;
     o.soju360=r1(dr.soju360!==undefined?dr.soju360:(dr.soju||0));
-    o.soju640=r1(dr.soju640||0);
-    o.beer=r1(dr.beer||0);
-    o.makgeolli=r1(dr.makgeolli||0);
-    o.wine=r1(dr.wine||0);
-    o.etc=r1(dr.etc||0);
+    o.soju640=r1(dr.soju640||0);o.beer=r1(dr.beer||0);
+    o.makgeolli=r1(dr.makgeolli||0);o.wine=r1(dr.wine||0);o.etc=r1(dr.etc||0);
     return o;
   }
-  var ms={drinking:false,drinks:emptyDrinks(),exercise:false,tags:[],meal:'usual'};
+  function normMeals(r){
+    var o=emptyMeals();
+    if(!r)return o;
+    if(r.meals){
+      MEALS.forEach(function(m){
+        var src=r.meals[m.k];
+        if(src)o[m.k]={type:(src.type==='usual'||src.type==='social')?src.type:'',menu:(src.menu||'')};
+      });
+    }else if(r.mealType||r.mealMemo){
+      var tp=(r.mealType==='gathering'||r.mealType==='dinner'||r.mealType==='social')?'social':(r.mealMemo?'usual':'');
+      o.dinner={type:tp,menu:r.mealMemo||''};
+    }
+    return o;
+  }
+  var ms={drinking:false,drinks:emptyDrinks(),exercise:false,tags:[],meals:emptyMeals()};
 
   function load(){try{return JSON.parse(localStorage.getItem(SKEY)||'{}');}catch(e){return {};}}
   function save(d){try{localStorage.setItem(SKEY,JSON.stringify(d));}catch(e){}}
-  function totB(dr){
-    var n=normDrinks(dr), s=0;
-    DRINKS.forEach(function(x){s+=n[x.k];});
-    return r1(s);
-  }
-  function effB(dr){
-    var n=normDrinks(dr), s=0;
-    DRINKS.forEach(function(x){s+=n[x.k]*x.w;});
-    return r1(s);
-  }
-  function drText(dr){
-    var n=normDrinks(dr);
-    return DRINKS.filter(function(x){return n[x.k]>0;}).map(function(x){return x.l+' '+n[x.k]+'병';}).join(', ');
+  function loadBody(){try{return JSON.parse(localStorage.getItem(BKEY)||'{}');}catch(e){return {};}}
+  function saveBody(d){try{localStorage.setItem(BKEY,JSON.stringify(d));}catch(e){}}
+  function totB(dr){var n=normDrinks(dr),s=0;DRINKS.forEach(function(x){s+=n[x.k];});return r1(s);}
+  function effB(dr){var n=normDrinks(dr),s=0;DRINKS.forEach(function(x){s+=n[x.k]*x.w;});return r1(s);}
+  function drText(dr){var n=normDrinks(dr);return DRINKS.filter(function(x){return n[x.k]>0;}).map(function(x){return x.l+' '+n[x.k]+'병';}).join(', ');}
+  function hasSocialMeal(r){var ml=normMeals(r);return MEALS.some(function(m){return ml[m.k].type==='social';});}
+  function weekKey(mon){return fmt(mon.getFullYear(),mon.getMonth(),mon.getDate());}
+  function weekRangeLabel(key){
+    var p=key.split('-'), s=new Date(+p[0],+p[1]-1,+p[2]), e=new Date(+p[0],+p[1]-1,+p[2]+6);
+    return s.getFullYear()+'.'+String(s.getMonth()+1).padStart(2,'0')+'.'+String(s.getDate()).padStart(2,'0')+' ~ '+String(e.getMonth()+1).padStart(2,'0')+'.'+String(e.getDate()).padStart(2,'0');
   }
   function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){el.classList.remove('on');},2200);}
 
+  /* 1. 달력 */
   function renderCal(){
     var rec=load(), g=$('calGrid');
     $('calTitle').textContent=vy+'년 '+(vm+1)+'월';
@@ -301,7 +406,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         else if(eb<3){b+='<span>🟠</span>';t='<div class="btag mod">'+tb+'병</div>';}
         else{b+='<span>🔴</span>';t='<div class="btag hvy">'+tb+'병</div>';}
         if(r.exercise)b+='<span>💪</span>';
-        if(r.mealType==='gathering'||r.mealType==='dinner')b+='<span>🍽️</span>';
+        if(hasSocialMeal(r))b+='<span>🍽️</span>';
         if(r.diary&&r.diary.trim())b+='<span>📝</span>';
       }
       c.innerHTML='<div><div class="dnum">'+dn+'</div><div class="bdg">'+b+'</div></div>'+t;
@@ -310,6 +415,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     }
   }
 
+  /* 모달 */
   function updateDrinkSummary(){
     var t=ms.drinking?totB(ms.drinks):0, e=ms.drinking?effB(ms.drinks):0, bg=$('mBadge'), bar=$('dTotBar');
     $('dTotTxt').textContent=(ms.drinks.soju640>0&&t>0)?(t+'병 (환산 '+e+'병)'):(t+'병');
@@ -317,6 +423,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     if(!ms.drinking||t===0){bg.textContent='🟢 금주';bg.style.color='var(--pri-d)';}
     else if(e<3){bg.textContent='🟠 음주 ('+t+'병)';bg.style.color='var(--org)';bar.classList.add('mod');}
     else{bg.textContent='🔴 과음 ('+t+'병)';bg.style.color='var(--red)';bar.classList.add('hvy');}
+  }
+
+  function syncMealButtons(){
+    document.querySelectorAll('.mbtn').forEach(function(el){
+      var mk=el.getAttribute('data-m'), v=el.getAttribute('data-v'), cur=ms.meals[mk].type;
+      el.className='mbtn'+(cur===v?(v==='usual'?' u':' s'):'');
+    });
   }
 
   function syncModal(){
@@ -331,9 +444,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     document.querySelectorAll('#exTags .tag').forEach(function(el){
       el.classList.toggle('on',ms.tags.indexOf(el.getAttribute('data-ex'))>-1);
     });
-    document.querySelectorAll('[data-meal]').forEach(function(el){
-      el.className='sbtn'+(el.getAttribute('data-meal')===ms.meal?' b':'');
-    });
+    MEALS.forEach(function(m){$('m-'+m.k).value=ms.meals[m.k].menu;});
+    syncMealButtons();
   }
 
   function openModal(ds){
@@ -346,16 +458,71 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       drinks:r&&r.drinks?normDrinks(r.drinks):emptyDrinks(),
       exercise:r?!!r.exercise:false,
       tags:r&&Array.isArray(r.exerciseTags)?r.exerciseTags.slice():[],
-      meal:r&&r.mealType?r.mealType:'usual'
+      meals:normMeals(r)
     };
     $('exMemo').value=r?(r.exerciseMemo||''):'';
-    $('mealMemo').value=r?(r.mealMemo||''):'';
     $('diaryInp').value=r?(r.diary||''):'';
     $('delBtn').style.visibility=r?'visible':'hidden';
     syncModal();
     $('modal').classList.add('open');
   }
 
+  /* 2. 주간 체성분 */
+  function diffHtml(cur,prev,goodUp){
+    if(cur===null||prev===null||cur===''||prev==='')return '';
+    var d=r1(cur-prev);
+    if(d===0)return '<span class="diff">±0</span>';
+    var cls=(d>0)?(goodUp?'ok':'up'):(goodUp?'up':'dn');
+    return '<span class="diff '+cls+'">'+(d>0?'+':'')+d+'</span>';
+  }
+
+  function renderBody(){
+    var wk=weekKey(curMon), data=loadBody(), rec=data[wk];
+    $('wkTitle').textContent=weekRangeLabel(wk);
+    $('bwWeight').value=(rec&&rec.weight!==null&&rec.weight!==undefined)?rec.weight:'';
+    $('bwMuscle').value=(rec&&rec.muscle!==null&&rec.muscle!==undefined)?rec.muscle:'';
+    $('bwFatKg').value=(rec&&rec.fatKg!==null&&rec.fatKg!==undefined)?rec.fatKg:'';
+    $('bwFatPct').value=(rec&&rec.fatPct!==null&&rec.fatPct!==undefined)?rec.fatPct:'';
+    $('bwMemo').value=(rec&&rec.memo)?rec.memo:'';
+    $('delBodyBtn').style.visibility=rec?'visible':'hidden';
+
+    var keys=Object.keys(data).sort().reverse();
+    if(!keys.length){
+      $('bodyList').innerHTML='<p class="hlp" style="margin:0">아직 저장된 주간 체성분 기록이 없습니다. 위에서 이번 주 몸무게와 체성분을 입력해 보세요.</p>';
+      return;
+    }
+    $('bodyList').innerHTML=keys.map(function(k,idx){
+      var item=data[k], prev=keys[idx+1]?data[keys[idx+1]]:null;
+      var wStr=(item.weight!==null&&item.weight!==undefined)?item.weight+'kg'+diffHtml(item.weight,prev?prev.weight:null,false):'-';
+      var mStr=(item.muscle!==null&&item.muscle!==undefined)?item.muscle+'kg'+diffHtml(item.muscle,prev?prev.muscle:null,true):'-';
+      var fStr='-';
+      if(item.fatKg!==null&&item.fatKg!==undefined){
+        fStr=item.fatKg+'kg'+diffHtml(item.fatKg,prev?prev.fatKg:null,false);
+        if(item.fatPct!==null&&item.fatPct!==undefined)fStr+=' <span style="font-size:11px;color:var(--muted)">('+item.fatPct+'%)</span>';
+      }else if(item.fatPct!==null&&item.fatPct!==undefined){
+        fStr=item.fatPct+'%'+diffHtml(item.fatPct,prev?prev.fatPct:null,false);
+      }
+      return '<div class="bh-item'+(k===wk?' cur':'')+'" data-wk="'+k+'">'+
+        '<div class="bh-hd"><span>📅 '+weekRangeLabel(k)+'</span>'+(k===wk?'<span style="color:var(--pri-d);font-size:11.5px">선택됨</span>':'')+'</div>'+
+        '<div class="bh-vals">'+
+          '<div class="bh-v"><div class="k">몸무게</div><div class="n">'+wStr+'</div></div>'+
+          '<div class="bh-v"><div class="k">골격근량</div><div class="n">'+mStr+'</div></div>'+
+          '<div class="bh-v"><div class="k">체지방</div><div class="n">'+fStr+'</div></div>'+
+        '</div>'+
+        (item.memo?'<div class="hlp" style="margin-top:6px">📝 '+item.memo.replace(/</g,'&lt;')+'</div>':'')+
+      '</div>';
+    }).join('');
+
+    document.querySelectorAll('.bh-item').forEach(function(el){
+      el.onclick=function(){
+        var p=el.getAttribute('data-wk').split('-');
+        curMon=new Date(+p[0],+p[1]-1,+p[2]);
+        renderBody();
+      };
+    });
+  }
+
+  /* 3. 통계 */
   function getPeriod(mode){
     var rec=load(), arr=[];
     if(mode==='week'){
@@ -372,7 +539,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 
   function renderStats(){
     var arr=getPeriod(stMode), sob=0, drk=0, hvy=0, ex=0, tot=0;
-    var sum=emptyDrinks(), ml={usual:0,gathering:0,dinner:0};
+    var sum=emptyDrinks(), mCnt={usual:0,social:0}, kCnt={breakfast:0,lunch:0,dinner:0};
     $('stLabel').textContent=stMode==='week'?'📊 최근 7일 요약':'📊 '+vy+'년 '+(vm+1)+'월 요약';
     arr.forEach(function(r){
       var nd=normDrinks(r.drinks), tb=r.drinking?totB(nd):0, eb=r.drinking?effB(nd):0;
@@ -382,7 +549,15 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         DRINKS.forEach(function(x){sum[x.k]=r1(sum[x.k]+nd[x.k]);});
       }
       if(r.exercise)ex++;
-      if(ml[r.mealType]!==undefined)ml[r.mealType]++;
+      var ml=normMeals(r);
+      MEALS.forEach(function(m){
+        var it=ml[m.k];
+        if(it.type==='usual'||it.type==='social'){
+          mCnt[it.type]++;kCnt[m.k]++;
+        }else if(it.menu&&it.menu.trim()){
+          mCnt.usual++;kCnt[m.k]++;
+        }
+      });
     });
     $('stGrid').innerHTML=
       '<div class="sbox"><div class="lb">🟢 금주 일수</div><div class="vl" style="color:var(--pri-d)">'+sob+'일</div></div>'+
@@ -395,27 +570,64 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       var vol=(x.ml&&v>0)?' ('+Math.round(v*x.ml).toLocaleString()+'ml)':'';
       return '<div><div class="btop"><span>'+x.e+' '+x.l+'</span><span>'+v+'병'+vol+'</span></div><div class="btrk"><div class="bfil '+x.c+'" style="width:'+w+'%"></div></div></div>';
     }).join('');
-    var mt=Math.max(1,ml.usual+ml.gathering+ml.dinner);
-    $('stMeals').innerHTML=[['🏠 일반식',ml.usual,''],['🍽️ 모임',ml.gathering,'o'],['🍻 회식',ml.dinner,'r']].map(function(m){
+    var mt=Math.max(1,mCnt.usual+mCnt.social);
+    $('stMeals').innerHTML=[
+      ['🏠 일반식',mCnt.usual,'b'],
+      ['🍻 모임/회식',mCnt.social,'o']
+    ].map(function(m){
       var w=m[1]>0?Math.round(m[1]/mt*100):0;
-      return '<div><div class="btop"><span>'+m[0]+'</span><span>'+m[1]+'회</span></div><div class="btrk"><div class="bfil '+m[2]+'" style="width:'+w+'%"></div></div></div>';
-    }).join('');
+      return '<div><div class="btop"><span>'+m[0]+'</span><span>'+m[1]+'끼</span></div><div class="btrk"><div class="bfil '+m[2]+'" style="width:'+w+'%"></div></div></div>';
+    }).join('')+
+    '<div class="hlp" style="margin-top:4px">기록된 끼니: 🌅 아침 '+kCnt.breakfast+'회 · ☀️ 점심 '+kCnt.lunch+'회 · 🌙 저녁 '+kCnt.dinner+'회</div>';
+
+    var bData=loadBody(), bKeys=Object.keys(bData).sort().reverse();
+    if(!bKeys.length){
+      $('stBodyBox').innerHTML='<p class="hlp" style="margin:0">체성분 탭에서 주간 기록을 입력하면 여기에 최근 수치가 표시됩니다.</p>';
+    }else{
+      var lat=bData[bKeys[0]], prev=bKeys[1]?bData[bKeys[1]]:null;
+      $('stBodyBox').innerHTML=
+        '<div class="hlp" style="margin:0 0 8px">최근 기록: '+weekRangeLabel(bKeys[0])+'</div>'+
+        '<div class="bh-vals">'+
+          '<div class="bh-v"><div class="k">몸무게</div><div class="n">'+(lat.weight!==null&&lat.weight!==undefined?lat.weight+'kg'+diffHtml(lat.weight,prev?prev.weight:null,false):'-')+'</div></div>'+
+          '<div class="bh-v"><div class="k">골격근량</div><div class="n">'+(lat.muscle!==null&&lat.muscle!==undefined?lat.muscle+'kg'+diffHtml(lat.muscle,prev?prev.muscle:null,true):'-')+'</div></div>'+
+          '<div class="bh-v"><div class="k">체지방</div><div class="n">'+(lat.fatKg!==null&&lat.fatKg!==undefined?lat.fatKg+'kg'+(lat.fatPct?' ('+lat.fatPct+'%)':''):(lat.fatPct?lat.fatPct+'%':'-'))+'</div></div>'+
+        '</div>';
+    }
   }
 
+  /* 4. AI 분석 프롬프트 */
   function makePrompt(){
-    var arr=getPeriod(aiMode);
-    if(!arr.length)return null;
-    var pName=aiMode==='week'?'최근 7일':(vy+'년 '+(vm+1)+'월'), mp={usual:'일반식',gathering:'모임',dinner:'회식'};
+    var arr=getPeriod(aiMode), bData=loadBody(), bKeys=Object.keys(bData).sort().slice(-6);
+    if(!arr.length&&!bKeys.length)return null;
+    var pName=aiMode==='week'?'최근 7일':(vy+'년 '+(vm+1)+'월');
     var lines=arr.map(function(r){
       var tb=r.drinking?totB(r.drinks):0;
       var ds=(!r.drinking||tb===0)?'금주':'음주 총 '+tb+'병 ('+drText(r.drinks)+')';
       var exs=r.exercise?'운동 O ('+((r.exerciseTags||[]).concat(r.exerciseMemo?[r.exerciseMemo]:[]).join(', ')||'완료')+')':'운동 X';
-      var ms2=(mp[r.mealType]||'일반식')+(r.mealMemo?' - '+r.mealMemo:'');
-      return '- '+r.date+' | '+ds+' | '+exs+' | 식단: '+ms2+' | 일기: '+(r.diary||'없음');
+      var ml=normMeals(r), mParts=[];
+      MEALS.forEach(function(m){
+        var it=ml[m.k];
+        if(it.type||(it.menu&&it.menu.trim())){
+          var tLbl=it.type==='social'?'모임/회식':'일반식';
+          mParts.push(m.l+'('+tLbl+(it.menu?': '+it.menu:'')+')');
+        }
+      });
+      var mStr=mParts.length?mParts.join(', '):'기록 없음';
+      return '- '+r.date+' | '+ds+' | '+exs+' | 식단: '+mStr+' | 일기: '+(r.diary||'없음');
     });
-    return '다음은 나의 '+pName+' 음주·운동·식단·일기 기록이야.\n건강 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종·용량별 음주 패턴 및 과음 위험도\n2. 운동·식단 밸런스\n3. 일기 기반 심리 상태 점검\n4. 다음 주 실천 팁 3가지\n\n[기록]\n'+lines.join('\n');
+    var bLines=bKeys.map(function(k){
+      var x=bData[k], parts=[];
+      if(x.weight!==null&&x.weight!==undefined)parts.push('몸무게 '+x.weight+'kg');
+      if(x.muscle!==null&&x.muscle!==undefined)parts.push('골격근량 '+x.muscle+'kg');
+      if(x.fatKg!==null&&x.fatKg!==undefined)parts.push('체지방량 '+x.fatKg+'kg');
+      if(x.fatPct!==null&&x.fatPct!==undefined)parts.push('체지방률 '+x.fatPct+'%');
+      if(x.memo)parts.push('메모: '+x.memo);
+      return '- '+weekRangeLabel(k)+': '+parts.join(', ');
+    });
+    return '다음은 나의 '+pName+' 음주·운동·끼니별 식단·일기 및 주간 체성분 기록이야.\n건강·영양 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종·용량별 음주 패턴 및 과음 위험도\n2. 아침·점심·저녁 끼니별 식단 구성(일반식 vs 모임/회식) 및 영양 밸런스 평가\n3. 운동 습관과 주간 체성분(몸무게·골격근량·체지방) 변화 추이 분석\n4. 일기 기반 심리 상태 점검 및 다음 주 실천 팁 3가지\n\n[일별 기록]\n'+(lines.length?lines.join('\n'):'기록 없음')+'\n\n[주간 체성분 기록]\n'+(bLines.length?bLines.join('\n'):'기록 없음');
   }
 
+  /* 이벤트 연결 */
   $('themeBtn').onclick=function(){
     var dk=document.body.classList.toggle('dark');
     try{localStorage.setItem(TKEY,dk?'dark':'light');}catch(e){}
@@ -429,6 +641,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       document.querySelectorAll('.tab').forEach(function(s){s.classList.remove('on');});
       $('tab-'+t).classList.add('on');
       if(t==='stats')renderStats();
+      if(t==='body')renderBody();
     };
   });
   $('prevBtn').onclick=function(){vm--;if(vm<0){vm=11;vy--;}renderCal();};
@@ -437,6 +650,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   $('jump2027Btn').onclick=function(){vy=2027;vm=0;renderCal();};
   $('closeBtn').onclick=function(){$('modal').classList.remove('open');};
   $('modal').onclick=function(e){if(e.target.id==='modal')$('modal').classList.remove('open');};
+
   $('soberBtn').onclick=function(){ms.drinking=false;ms.drinks=emptyDrinks();syncModal();};
   $('drinkBtn').onclick=function(){ms.drinking=true;syncModal();};
   document.querySelectorAll('.stpb').forEach(function(b){
@@ -454,6 +668,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       updateDrinkSummary();
     };
   });
+
   $('exNoBtn').onclick=function(){ms.exercise=false;syncModal();};
   $('exOkBtn').onclick=function(){ms.exercise=true;syncModal();};
   document.querySelectorAll('#exTags .tag').forEach(function(b){
@@ -463,24 +678,70 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       syncModal();
     };
   });
-  document.querySelectorAll('[data-meal]').forEach(function(b){
-    b.onclick=function(){ms.meal=b.getAttribute('data-meal');syncModal();};
+
+  document.querySelectorAll('.mbtn').forEach(function(b){
+    b.onclick=function(){
+      var mk=b.getAttribute('data-m'), v=b.getAttribute('data-v');
+      if(ms.meals[mk].type===v&&!$('m-'+mk).value.trim())ms.meals[mk].type='';
+      else ms.meals[mk].type=v;
+      syncMealButtons();
+    };
   });
+  MEALS.forEach(function(m){
+    $('m-'+m.k).oninput=function(){
+      ms.meals[m.k].menu=this.value;
+      if(this.value.trim()&&!ms.meals[m.k].type){
+        ms.meals[m.k].type='usual';
+        syncMealButtons();
+      }
+    };
+  });
+
   $('saveBtn').onclick=function(){
-    var tb=totB(ms.drinks), drk=ms.drinking&&tb>0, rec=load();
+    var tb=totB(ms.drinks), drk=ms.drinking&&tb>0, rec=load(), mSave=emptyMeals();
+    MEALS.forEach(function(m){
+      var txt=$('m-'+m.k).value.trim(), tp=ms.meals[m.k].type;
+      if(txt&&!tp)tp='usual';
+      mSave[m.k]={type:tp,menu:txt};
+    });
     rec[selDate]={
       drinking:drk,
       drinks:drk?Object.assign({},ms.drinks):emptyDrinks(),
       exercise:ms.exercise,
       exerciseTags:ms.exercise?ms.tags.slice():[],
       exerciseMemo:ms.exercise?$('exMemo').value.trim():'',
-      mealType:ms.meal,
-      mealMemo:$('mealMemo').value.trim(),
+      meals:mSave,
       diary:$('diaryInp').value.trim()
     };
     save(rec);$('modal').classList.remove('open');renderCal();toast('저장되었습니다.');
   };
   $('delBtn').onclick=function(){var rec=load();delete rec[selDate];save(rec);$('modal').classList.remove('open');renderCal();toast('삭제되었습니다.');};
+
+  /* 주간 체성분 이벤트 */
+  $('prevWkBtn').onclick=function(){curMon=new Date(curMon.getFullYear(),curMon.getMonth(),curMon.getDate()-7);renderBody();};
+  $('nextWkBtn').onclick=function(){curMon=new Date(curMon.getFullYear(),curMon.getMonth(),curMon.getDate()+7);renderBody();};
+  $('thisWkBtn').onclick=function(){curMon=getMonday(now);renderBody();};
+  function autoFatPct(){
+    var w=parseFloat($('bwWeight').value), f=parseFloat($('bwFatKg').value);
+    if(w>0&&f>0)$('bwFatPct').value=r1(f/w*100);
+  }
+  $('bwFatKg').oninput=autoFatPct;
+  $('bwWeight').oninput=function(){if($('bwFatKg').value)autoFatPct();};
+  $('saveBodyBtn').onclick=function(){
+    var w=$('bwWeight').value!==''?r1($('bwWeight').value):null;
+    var m=$('bwMuscle').value!==''?r1($('bwMuscle').value):null;
+    var fk=$('bwFatKg').value!==''?r1($('bwFatKg').value):null;
+    var fp=$('bwFatPct').value!==''?r1($('bwFatPct').value):null;
+    var mm=$('bwMemo').value.trim();
+    if(w===null&&m===null&&fk===null&&fp===null)return toast('몸무게나 체성분 수치를 입력해 주세요.');
+    var d=loadBody();
+    d[weekKey(curMon)]={weight:w,muscle:m,fatKg:fk,fatPct:fp,memo:mm};
+    saveBody(d);renderBody();toast('주간 체성분이 저장되었습니다.');
+  };
+  $('delBodyBtn').onclick=function(){
+    var d=loadBody();delete d[weekKey(curMon)];saveBody(d);renderBody();toast('체성분 기록이 삭제되었습니다.');
+  };
+
   $('stMonthBtn').onclick=function(){stMode='month';this.className='sbtn g';$('stWeekBtn').className='sbtn';renderStats();};
   $('stWeekBtn').onclick=function(){stMode='week';this.className='sbtn g';$('stMonthBtn').className='sbtn';renderStats();};
   $('aiWeekBtn').onclick=function(){aiMode='week';this.className='sbtn g';$('aiMonthBtn').className='sbtn';};
@@ -510,17 +771,35 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   $('saveKeyBtn').onclick=function(){var v=$('apiKeyInp').value.trim();if(!v)return toast('API 키를 입력하세요.');localStorage.setItem(AKEY,v);toast('API 키가 저장되었습니다.');};
   $('clearKeyBtn').onclick=function(){localStorage.removeItem(AKEY);$('apiKeyInp').value='';toast('API 키가 삭제되었습니다.');};
   $('exportBtn').onclick=function(){
-    var blob=new Blob([JSON.stringify(load(),null,2)],{type:'application/json'}), a=document.createElement('a');
+    var payload={records:load(),bodyWeekly:loadBody()};
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}), a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download='seongho-calendar-'+fmt(now.getFullYear(),now.getMonth(),now.getDate())+'.json';a.click();toast('백업 파일 저장됨');
   };
   $('importBtn').onclick=function(){$('importFile').click();};
   $('importFile').onchange=function(e){
     var f=e.target.files[0];if(!f)return;
     var rd=new FileReader();
-    rd.onload=function(){try{var d=JSON.parse(rd.result);if(typeof d!=='object'||Array.isArray(d))throw 0;save(d);renderCal();toast('복원 완료');}catch(err){toast('올바른 백업 파일이 아닙니다.');}};
+    rd.onload=function(){
+      try{
+        var d=JSON.parse(rd.result);
+        if(typeof d!=='object'||Array.isArray(d))throw 0;
+        if(d.records||d.bodyWeekly){
+          if(d.records)save(d.records);
+          if(d.bodyWeekly)saveBody(d.bodyWeekly);
+        }else{
+          save(d);
+        }
+        renderCal();renderBody();toast('복원 완료');
+      }catch(err){toast('올바른 백업 파일이 아닙니다.');}
+    };
     rd.readAsText(f);
   };
-  $('resetBtn').onclick=function(){if(confirm('모든 기록을 삭제할까요?')){localStorage.removeItem(SKEY);renderCal();renderStats();toast('초기화되었습니다.');}};
+  $('resetBtn').onclick=function(){
+    if(confirm('모든 일별 기록과 주간 체성분 기록을 삭제할까요?')){
+      localStorage.removeItem(SKEY);localStorage.removeItem(BKEY);
+      renderCal();renderBody();renderStats();toast('초기화되었습니다.');
+    }
+  };
 
   try{
     if(localStorage.getItem(TKEY)==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀️';}
