@@ -74,6 +74,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .txt{min-height:84px;resize:vertical;line-height:1.5;background:var(--sub)}
 .brow{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:14px}
 .btn{padding:13px 14px;border-radius:14px;border:none;font-size:15px;font-weight:800;cursor:pointer;width:100%}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.p{background:var(--pri);color:#fff}.btn.d{background:var(--red-s);color:var(--red);border:1px solid var(--red)}.btn.s{background:var(--sub);color:var(--txt);border:1px solid var(--bd)}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sbox{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:12px}
@@ -105,7 +106,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 </header>
 
 <main class="wrap">
-  <!-- 1. 달력 -->
   <section id="tab-calendar" class="tab on">
     <div class="card">
       <div class="cal-top">
@@ -128,7 +128,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     </div>
   </section>
 
-  <!-- 2. 주간 체성분 -->
   <section id="tab-body" class="tab">
     <div class="card">
       <h2 class="st">⚖️ 주간 몸무게·체성분 기록</h2>
@@ -140,7 +139,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         </div>
         <button class="chip acc" id="thisWkBtn" style="padding:6px 10px;font-size:12px">이번 주</button>
       </div>
-
       <div class="sgrid" style="margin-bottom:10px">
         <div class="bfield"><label>몸무게 (kg)</label><input type="number" step="0.1" min="0" class="inp" id="bwWeight" placeholder="예: 78.5"></div>
         <div class="bfield"><label>골격근량 (kg)</label><input type="number" step="0.1" min="0" class="inp" id="bwMuscle" placeholder="예: 34.2"></div>
@@ -153,14 +151,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         <button type="button" class="btn p" id="saveBodyBtn">주간 체성분 저장</button>
       </div>
     </div>
-
     <div class="card">
       <h2 class="st">📈 주차별 변화 기록</h2>
       <div class="blist" id="bodyList"></div>
     </div>
   </section>
 
-  <!-- 3. 통계 -->
   <section id="tab-stats" class="tab">
     <div class="card">
       <div class="seg" style="margin-bottom:14px">
@@ -175,7 +171,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     <div class="card"><h2 class="st">⚖️ 최근 체성분 요약</h2><div id="stBodyBox"></div></div>
   </section>
 
-  <!-- 4. AI 분석 -->
   <section id="tab-ai" class="tab">
     <div class="card">
       <h2 class="st">🤖 제미나이 AI 건강·심리 분석</h2>
@@ -185,14 +180,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
         <button class="btn p" id="runAiBtn">✨ 원클릭 AI 분석 실행</button>
-        <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (키 없을 때)</button>
+        <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (제미나이 프로용)</button>
       </div>
-      <p class="hlp">아침·점심·저녁 식단, 주종별 음주량, 운동, 주간 체성분(몸무게·체지방·골격근량), 일기를 종합 분석합니다.</p>
+      <p class="hlp">원클릭 분석은 설정 탭의 무료 API 키로 동작합니다. 제미나이 프로 앱에서 분석받으려면 프롬프트 복사 버튼을 누른 뒤 채팅창에 붙여넣으세요.</p>
       <div class="aibox" id="aiOut">분석 버튼을 누르면 끼니별 식단, 주종별 음주 패턴, 체성분 변화, 심리 상태와 맞춤 조언을 정리해 드립니다.</div>
     </div>
   </section>
 
-  <!-- 5. 설정 -->
   <section id="tab-settings" class="tab">
     <div class="card">
       <h2 class="st">🔑 Gemini API 키 설정</h2>
@@ -226,7 +220,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   <button class="nbtn" data-tab="settings"><span>⚙️</span><span>설정</span></button>
 </nav>
 
-<!-- 일자별 기록 모달 -->
 <div class="ov" id="modal">
   <div class="sheet">
     <div class="sh-hd">
@@ -383,7 +376,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   }
   function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(tmr);tmr=setTimeout(function(){el.classList.remove('on');},2200);}
 
-  /* 1. 달력 */
   function renderCal(){
     var rec=load(), g=$('calGrid');
     $('calTitle').textContent=vy+'년 '+(vm+1)+'월';
@@ -415,7 +407,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     }
   }
 
-  /* 모달 */
   function updateDrinkSummary(){
     var t=ms.drinking?totB(ms.drinks):0, e=ms.drinking?effB(ms.drinks):0, bg=$('mBadge'), bar=$('dTotBar');
     $('dTotTxt').textContent=(ms.drinks.soju640>0&&t>0)?(t+'병 (환산 '+e+'병)'):(t+'병');
@@ -467,7 +458,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     $('modal').classList.add('open');
   }
 
-  /* 2. 주간 체성분 */
   function diffHtml(cur,prev,goodUp){
     if(cur===null||prev===null||cur===''||prev==='')return '';
     var d=r1(cur-prev);
@@ -522,7 +512,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     });
   }
 
-  /* 3. 통계 */
   function getPeriod(mode){
     var rec=load(), arr=[];
     if(mode==='week'){
@@ -552,11 +541,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       var ml=normMeals(r);
       MEALS.forEach(function(m){
         var it=ml[m.k];
-        if(it.type==='usual'||it.type==='social'){
-          mCnt[it.type]++;kCnt[m.k]++;
-        }else if(it.menu&&it.menu.trim()){
-          mCnt.usual++;kCnt[m.k]++;
-        }
+        if(it.type==='usual'||it.type==='social'){mCnt[it.type]++;kCnt[m.k]++;}
+        else if(it.menu&&it.menu.trim()){mCnt.usual++;kCnt[m.k]++;}
       });
     });
     $('stGrid').innerHTML=
@@ -571,10 +557,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       return '<div><div class="btop"><span>'+x.e+' '+x.l+'</span><span>'+v+'병'+vol+'</span></div><div class="btrk"><div class="bfil '+x.c+'" style="width:'+w+'%"></div></div></div>';
     }).join('');
     var mt=Math.max(1,mCnt.usual+mCnt.social);
-    $('stMeals').innerHTML=[
-      ['🏠 일반식',mCnt.usual,'b'],
-      ['🍻 모임/회식',mCnt.social,'o']
-    ].map(function(m){
+    $('stMeals').innerHTML=[['🏠 일반식',mCnt.usual,'b'],['🍻 모임/회식',mCnt.social,'o']].map(function(m){
       var w=m[1]>0?Math.round(m[1]/mt*100):0;
       return '<div><div class="btop"><span>'+m[0]+'</span><span>'+m[1]+'끼</span></div><div class="btrk"><div class="bfil '+m[2]+'" style="width:'+w+'%"></div></div></div>';
     }).join('')+
@@ -595,7 +578,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     }
   }
 
-  /* 4. AI 분석 프롬프트 */
   function makePrompt(){
     var arr=getPeriod(aiMode), bData=loadBody(), bKeys=Object.keys(bData).sort().slice(-6);
     if(!arr.length&&!bKeys.length)return null;
@@ -627,7 +609,22 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     return '다음은 나의 '+pName+' 음주·운동·끼니별 식단·일기 및 주간 체성분 기록이야.\n건강·영양 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종·용량별 음주 패턴 및 과음 위험도\n2. 아침·점심·저녁 끼니별 식단 구성(일반식 vs 모임/회식) 및 영양 밸런스 평가\n3. 운동 습관과 주간 체성분(몸무게·골격근량·체지방) 변화 추이 분석\n4. 일기 기반 심리 상태 점검 및 다음 주 실천 팁 3가지\n\n[일별 기록]\n'+(lines.length?lines.join('\n'):'기록 없음')+'\n\n[주간 체성분 기록]\n'+(bLines.length?bLines.join('\n'):'기록 없음');
   }
 
-  /* 이벤트 연결 */
+  function callGemini(apiKey, prompt, models, idx){
+    var model=models[idx];
+    return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(apiKey),{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+    }).then(function(r){
+      return r.json().then(function(d){return {ok:r.ok,status:r.status,d:d};});
+    }).then(function(res){
+      if(!res.ok&&res.status===404&&idx+1<models.length){
+        return callGemini(apiKey,prompt,models,idx+1);
+      }
+      if(!res.ok)throw new Error((res.d&&res.d.error&&res.d.error.message)||'API 오류 ('+res.status+')');
+      return res.d&&res.d.candidates&&res.d.candidates[0]&&res.d.candidates[0].content&&res.d.candidates[0].content.parts&&res.d.candidates[0].content.parts[0]&&res.d.candidates[0].content.parts[0].text;
+    });
+  }
+
   $('themeBtn').onclick=function(){
     var dk=document.body.classList.toggle('dark');
     try{localStorage.setItem(TKEY,dk?'dark':'light');}catch(e){}
@@ -717,7 +714,6 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
   };
   $('delBtn').onclick=function(){var rec=load();delete rec[selDate];save(rec);$('modal').classList.remove('open');renderCal();toast('삭제되었습니다.');};
 
-  /* 주간 체성분 이벤트 */
   $('prevWkBtn').onclick=function(){curMon=new Date(curMon.getFullYear(),curMon.getMonth(),curMon.getDate()-7);renderBody();};
   $('nextWkBtn').onclick=function(){curMon=new Date(curMon.getFullYear(),curMon.getMonth(),curMon.getDate()+7);renderBody();};
   $('thisWkBtn').onclick=function(){curMon=getMonday(now);renderBody();};
@@ -756,16 +752,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     var k='';try{k=localStorage.getItem(AKEY)||'';}catch(e){}
     if(!k)return toast('설정 탭에서 API 키를 먼저 저장하세요.');
     var p=makePrompt();if(!p)return toast('저장된 기록이 없습니다.');
+    var btn=$('runAiBtn');
+    btn.disabled=true;
     $('aiOut').textContent='🤖 제미나이 AI가 기록을 분석하고 있습니다...';
-    fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(k),{
-      method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({contents:[{parts:[{text:p}]}]})
-    }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});})
-    .then(function(res){
-      if(!res.ok)throw new Error((res.d&&res.d.error&&res.d.error.message)||'API 오류');
-      var txt=res.d&&res.d.candidates&&res.d.candidates[0]&&res.d.candidates[0].content&&res.d.candidates[0].content.parts&&res.d.candidates[0].content.parts[0]&&res.d.candidates[0].content.parts[0].text;
-      $('aiOut').textContent=txt||'분석 결과를 받지 못했습니다.';
-    }).catch(function(err){$('aiOut').textContent='오류: '+err.message;});
+    callGemini(k,p,['gemini-2.5-flash','gemini-flash-latest'],0)
+      .then(function(txt){$('aiOut').textContent=txt||'분석 결과를 받지 못했습니다.';})
+      .catch(function(err){$('aiOut').textContent='오류: '+err.message+'\n\nAPI 키가 올바른지 확인하거나 프롬프트 복사 버튼을 이용해 주세요.';})
+      .finally(function(){btn.disabled=false;});
   };
   try{$('apiKeyInp').value=localStorage.getItem(AKEY)||'';}catch(e){}
   $('saveKeyBtn').onclick=function(){var v=$('apiKeyInp').value.trim();if(!v)return toast('API 키를 입력하세요.');localStorage.setItem(AKEY,v);toast('API 키가 저장되었습니다.');};
@@ -793,6 +786,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       }catch(err){toast('올바른 백업 파일이 아닙니다.');}
     };
     rd.readAsText(f);
+    e.target.value='';
   };
   $('resetBtn').onclick=function(){
     if(confirm('모든 일별 기록과 주간 체성분 기록을 삭제할까요?')){
