@@ -121,7 +121,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       </div>
       <div class="leg">
         <span>🟢 금주</span><span>🟠 음주(≤2병)</span><span>🔴 과음(3병+)</span>
-        <span>💪 운동</span><span>🍽️ 모임/회식</span><span>📝 일기</span>
+        <span>💪 운동</span><span>🍽️ 모임/회식</span><span>📝 일기</span><span>💡 메모</span>
       </div>
       <div class="wds"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
       <div class="grid" id="calGrid"></div>
@@ -183,7 +183,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (제미나이 프로용)</button>
       </div>
       <p class="hlp">원클릭 분석은 서버가 혼잡할 경우 다른 무료 모델로 자동 전환해 재시도합니다. 제미나이 프로 앱에서 분석받으려면 프롬프트 복사 버튼을 누른 뒤 채팅창에 붙여넣으세요.</p>
-      <div class="aibox" id="aiOut">분석 버튼을 누르면 끼니별 식단, 주종별 음주 패턴, 체성분 변화, 심리 상태와 맞춤 조언을 정리해 드립니다.</div>
+      <div class="aibox" id="aiOut">분석 버튼을 누르면 끼니별 식단, 주종별 음주 패턴, 체성분 변화, 심리 상태와 함께 자유 메모에 담긴 생각의 흐름·메모 의도까지 정리해 드립니다.</div>
     </div>
   </section>
 
@@ -301,6 +301,11 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       <textarea class="txt" id="diaryInp" placeholder="오늘 잘한 점, 아쉬운 점, 컨디션을 가볍게 적어보세요."></textarea>
     </div>
 
+    <div class="fg">
+      <div class="fl"><span>💡 자유 메모 (생각·아이디어·잡담)</span></div>
+      <textarea class="txt" id="freeMemoInp" placeholder="떠오른 생각, 고민, 아이디어, 기억하고 싶은 내용 등 무엇이든 자유롭게 적어보세요."></textarea>
+    </div>
+
     <div class="brow">
       <button type="button" class="btn d" id="delBtn">기록 삭제</button>
       <button type="button" class="btn p" id="saveBtn">저장하기</button>
@@ -401,6 +406,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         if(r.exercise)b+='<span>💪</span>';
         if(hasSocialMeal(r))b+='<span>🍽️</span>';
         if(r.diary&&r.diary.trim())b+='<span>📝</span>';
+        if(r.freeMemo&&r.freeMemo.trim())b+='<span>💡</span>';
       }
       c.innerHTML='<div><div class="dnum">'+dn+'</div><div class="bdg">'+b+'</div></div>'+t;
       (function(dStr){c.onclick=function(){openModal(dStr);};})(ds);
@@ -454,6 +460,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     };
     $('exMemo').value=r?(r.exerciseMemo||''):'';
     $('diaryInp').value=r?(r.diary||''):'';
+    $('freeMemoInp').value=r?(r.freeMemo||''):'';
     $('delBtn').style.visibility=r?'visible':'hidden';
     syncModal();
     $('modal').classList.add('open');
@@ -583,6 +590,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
     var arr=getPeriod(aiMode), bData=loadBody(), bKeys=Object.keys(bData).sort().slice(-6);
     if(!arr.length&&!bKeys.length)return null;
     var pName=aiMode==='week'?'최근 7일':(vy+'년 '+(vm+1)+'월');
+    var memoLines=[];
     var lines=arr.map(function(r){
       var tb=r.drinking?totB(r.drinks):0;
       var ds=(!r.drinking||tb===0)?'금주':'음주 총 '+tb+'병 ('+drText(r.drinks)+')';
@@ -596,6 +604,9 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
         }
       });
       var mStr=mParts.length?mParts.join(', '):'기록 없음';
+      if(r.freeMemo&&r.freeMemo.trim()){
+        memoLines.push('- '+r.date+': '+r.freeMemo.trim());
+      }
       return '- '+r.date+' | '+ds+' | '+exs+' | 식단: '+mStr+' | 일기: '+(r.diary||'없음');
     });
     var bLines=bKeys.map(function(k){
@@ -607,7 +618,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       if(x.memo)parts.push('메모: '+x.memo);
       return '- '+weekRangeLabel(k)+': '+parts.join(', ');
     });
-    return '다음은 나의 '+pName+' 음주·운동·끼니별 식단·일기 및 주간 체성분 기록이야.\n건강·영양 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종·용량별 음주 패턴 및 과음 위험도\n2. 아침·점심·저녁 끼니별 식단 구성(일반식 vs 모임/회식) 및 영양 밸런스 평가\n3. 운동 습관과 주간 체성분(몸무게·골격근량·체지방) 변화 추이 분석\n4. 일기 기반 심리 상태 점검 및 다음 주 실천 팁 3가지\n\n[일별 기록]\n'+(lines.length?lines.join('\n'):'기록 없음')+'\n\n[주간 체성분 기록]\n'+(bLines.length?bLines.join('\n'):'기록 없음');
+    return '다음은 나의 '+pName+' 음주·운동·끼니별 식단·일기·자유 메모 및 주간 체성분 기록이야.\n건강·영양 코치와 심리 상담가 관점에서 한국어로 분석해 줘.\n1. 주종·용량별 음주 패턴 및 과음 위험도\n2. 아침·점심·저녁 끼니별 식단 구성(일반식 vs 모임/회식) 및 영양 밸런스 평가\n3. 운동 습관과 주간 체성분(몸무게·골격근량·체지방) 변화 추이 분석\n4. 일기 기반 심리 상태 점검 및 다음 주 실천 팁 3가지\n5. 자유 메모 심층 분석: 그동안 남긴 자유 메모를 바탕으로 내가 어떤 생각·관심사·고민을 해왔는지 정리하고, 왜 그 메모를 남겼을지(당시의 상황·감정·내면의 의도와 생각의 흐름 변화)를 날짜별 맥락과 연결해 깊이 있게 분석해 줘. (자유 메모가 없으면 기록이 없음을 짧게 언급해 줘)\n\n[일별 기록]\n'+(lines.length?lines.join('\n'):'기록 없음')+'\n\n[자유 메모 모음]\n'+(memoLines.length?memoLines.join('\n'):'기록 없음')+'\n\n[주간 체성분 기록]\n'+(bLines.length?bLines.join('\n'):'기록 없음');
   }
 
   function callGemini(apiKey, prompt, models, idx){
@@ -718,7 +729,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
       exerciseTags:ms.exercise?ms.tags.slice():[],
       exerciseMemo:ms.exercise?$('exMemo').value.trim():'',
       meals:mSave,
-      diary:$('diaryInp').value.trim()
+      diary:$('diaryInp').value.trim(),
+      freeMemo:$('freeMemoInp').value.trim()
     };
     save(rec);$('modal').classList.remove('open');renderCal();toast('저장되었습니다.');
   };
