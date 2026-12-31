@@ -96,8 +96,9 @@ body.dark .btn.a{color:var(--pri)}
 .diff{font-size:11px;font-weight:700;margin-left:3px}
 .diff.up{color:var(--red)}.diff.dn{color:var(--blu)}.diff.ok{color:var(--pri-d)}
 .aibox{margin-top:14px;background:var(--sub);border:1px solid var(--bd);border-radius:16px;padding:16px;font-size:14px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
-.ai-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pri-s);color:var(--pri-d);border:1px solid var(--pri);margin-bottom:12px}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pri-s);color:var(--pri-d);border:1px solid var(--pri);margin-bottom:10px}
 body.dark .ai-badge{color:var(--pri)}
+.ai-sum{font-size:15px;font-weight:800;color:var(--txt);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.45}
 .ai-h{font-size:14.5px;font-weight:800;color:var(--txt);margin:16px 0 8px;padding:8px 11px;border-left:4px solid var(--pri);background:var(--card);border-radius:0 10px 10px 0;border-top:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
 .ai-h:first-of-type{margin-top:4px}
 .ai-p{margin:0 0 9px;color:var(--txt)}
@@ -115,9 +116,20 @@ body.dark .ai-b{color:var(--pri)}
 .ai-acts.on{display:grid}
 .ai-acts .full{grid-column:1 / -1}
 .ai-acts .btn{padding:11px 10px;font-size:13.5px;border-radius:12px}
-.rh-del{border:1px solid var(--bd);background:var(--card);color:var(--muted);border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0}
-.rh-prev{font-size:12px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.st{font-size:16px;font-weight:800;margin:0 0 12px}.hlp{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.rh-grp{display:flex;flex-direction:column;gap:7px}
+.rh-date{font-size:12px;font-weight:800;color:var(--muted);padding:2px 2px 0;display:flex;align-items:center;gap:5px}
+.rh-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--sub);border:1px solid var(--bd);border-radius:12px;padding:10px 11px;cursor:pointer;transition:border-color .15s}
+.rh-row.cur{border-color:var(--pri);background:var(--pri-s)}
+.rh-main{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.rh-tag{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--card);border:1px solid var(--bd);color:var(--pri-d);white-space:nowrap;flex-shrink:0}
+body.dark .rh-tag{color:var(--pri)}
+.rh-sum{font-size:13.5px;font-weight:700;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.rh-meta{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.rh-time{font-size:11px;font-weight:600;color:var(--muted)}
+.rh-del{width:24px;height:24px;border:1px solid var(--bd);background:var(--card);color:var(--muted);border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.st{font-size:16px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st-cnt{font-size:12px;font-weight:700;color:var(--muted)}
+.hlp{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translateX(-50%) translateY(20px);background:rgba(15,23,42,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
@@ -205,7 +217,7 @@ body.dark .ai-b{color:var(--pri)}
         <button class="btn p" id="runAiBtn">✨ 원클릭 AI 분석 실행</button>
         <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (제미나이 프로용)</button>
       </div>
-      <p class="hlp">원클릭 분석 결과는 아래 보관함에 자동 저장되며, 이미지나 텍스트 파일로 폰에 바로 저장할 수 있습니다.</p>
+      <p class="hlp">분석 결과는 날짜별 한 줄 요약으로 아래 이력에 자동 저장되며, 언제든 눌러서 다시 보거나 이미지로 저장할 수 있습니다.</p>
       <div class="aibox" id="aiOut"><div class="ai-raw">분석 버튼을 누르면 지금까지의 데이터를 바탕으로 음주·식단·체성분·자유 메모를 심층 분석하고, 2027년 변화를 위한 냉정한 쓴소리와 현실적인 개선 팁, 의지력 조언을 깔끔하게 정리해 드립니다.</div></div>
       <div class="ai-acts" id="aiActions">
         <button type="button" class="btn a full" id="saveAiImgBtn">🖼️ 분석 결과 이미지로 저장 (.png)</button>
@@ -215,7 +227,7 @@ body.dark .ai-b{color:var(--pri)}
     </div>
 
     <div class="card">
-      <h2 class="st">🗂️ 저장된 AI 분석 보관함</h2>
+      <h2 class="st"><span>🗂️ 날짜별 AI 분석 이력</span><span class="st-cnt" id="aiHistCnt"></span></h2>
       <div class="blist" id="aiHistList"></div>
     </div>
   </section>
@@ -369,9 +381,21 @@ body.dark .ai-b{color:var(--pri)}
   var fmt=function(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');};
   var now=new Date(), vy=now.getFullYear(), vm=now.getMonth(), selDate=null, stMode='month', aiMode='week', curReport=null, tmr;
 
-  function nowStamp(){
+  function nowMeta(){
     var d=new Date();
-    return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    var dk=fmt(d.getFullYear(),d.getMonth(),d.getDate());
+    var tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    return {
+      dateKey:dk,
+      timeStr:tm,
+      createdAt:d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' '+tm
+    };
+  }
+  function dateHeading(dk){
+    var m=String(dk||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if(!m)return dk||'날짜 미상';
+    var dow=['일','월','화','수','목','금','토'][new Date(+m[1],+m[2]-1,+m[3]).getDay()];
+    return m[1]+'.'+m[2]+'.'+m[3]+' ('+dow+')';
   }
   function fileStamp(){
     var d=new Date();
@@ -382,6 +406,53 @@ body.dark .ai-b{color:var(--pri)}
     return escHtml(s)
       .replace(/\*\*(.+?)\*\*/g,'<strong class="ai-b">$1</strong>')
       .replace(/`([^`]+)`/g,'<code>$1</code>');
+  }
+  function extractSummaryAndBody(rawText){
+    var txt=String(rawText||'').replace(/\r\n/g,'\n').trim();
+    var re=/^\s*(?:[-*>]?\s*)?(?:\*\*|\[)?(?:📌\s*)?한\s*줄\s*요약(?:\*\*|\])?\s*[:\-]\s*(.+?)\s*$/m;
+    var m=txt.match(re), sum='', body=txt;
+    if(m){
+      sum=m[1].replace(/\*\*/g,'').replace(/^["'「『[]|["'」』\]]$/g,'').trim();
+      body=txt.replace(m[0],'').replace(/^\s*(?:---+\s*\n+)?/,'').trim();
+    }
+    if(!sum){
+      var bq=body.match(/^>\s*(.+)$/m);
+      if(bq)sum=bq[1].replace(/\*\*/g,'').trim();
+    }
+    if(!sum){
+      var lines=body.split('\n').map(function(l){return l.trim();}).filter(function(l){
+        return l&&!/^#{1,4}\s/.test(l)&&!/^(-{3,}|\*{3,}|_{3,})$/.test(l);
+      });
+      if(lines.length){
+        sum=lines[0].replace(/^[-*•\d.]+\s*/,'').replace(/[*_`>#]/g,'').trim();
+      }
+    }
+    if(sum.length>42)sum=sum.slice(0,41)+'…';
+    return {summary:sum||'AI 건강·습관 분석 리포트',body:body};
+  }
+  function normReport(rep){
+    if(!rep||typeof rep!=='object')return null;
+    var dk=rep.dateKey||'';
+    if(!dk&&rep.createdAt){
+      var dm=String(rep.createdAt).match(/(\d{4})[.\-](\d{2})[.\-](\d{2})/);
+      if(dm)dk=dm[1]+'-'+dm[2]+'-'+dm[3];
+    }
+    var tm=rep.timeStr||'';
+    if(!tm&&rep.createdAt){
+      var tmm=String(rep.createdAt).match(/(\d{2}:\d{2})/);
+      if(tmm)tm=tmm[1];
+    }
+    var parsed=extractSummaryAndBody(rep.text||'');
+    return {
+      id:String(rep.id||Date.now()),
+      dateKey:dk||fmt(now.getFullYear(),now.getMonth(),now.getDate()),
+      timeStr:tm,
+      createdAt:rep.createdAt||(dk.replace(/-/g,'.')+(tm?' '+tm:'')),
+      period:rep.period||'기간 분석',
+      model:rep.model||'gemini',
+      summary:(rep.summary&&String(rep.summary).trim())?String(rep.summary).trim():parsed.summary,
+      text:parsed.body
+    };
   }
   function renderAiMd(md){
     var lines=String(md||'').replace(/\r\n/g,'\n').split('\n'), html=[], list='', bqBuf=[];
@@ -421,39 +492,64 @@ body.dark .ai-b{color:var(--pri)}
     $('aiOut').innerHTML='<div class="ai-raw">'+escHtml(msg)+'</div>';
   }
 
-  function loadReports(){try{var a=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
-  function saveReports(arr){try{localStorage.setItem(RKEY,JSON.stringify(arr.slice(0,30)));}catch(e){}}
+  function loadReports(){
+    try{
+      var a=JSON.parse(localStorage.getItem(RKEY)||'[]');
+      if(!Array.isArray(a))return [];
+      return a.map(normReport).filter(Boolean);
+    }catch(e){return [];}
+  }
+  function saveReports(arr){try{localStorage.setItem(RKEY,JSON.stringify(arr.slice(0,100)));}catch(e){}}
   function showReport(rep){
-    curReport=rep;
-    $('aiOut').innerHTML='<div class="ai-badge">🤖 '+escHtml(rep.period)+' · '+escHtml(rep.createdAt)+' · '+escHtml(rep.model)+'</div>'+renderAiMd(rep.text);
+    var nr=normReport(rep);
+    if(!nr)return;
+    curReport=nr;
+    $('aiOut').innerHTML=
+      '<div class="ai-badge">🤖 '+escHtml(nr.period)+' · '+escHtml(nr.createdAt)+' · '+escHtml(nr.model)+'</div>'+
+      '<div class="ai-sum">📌 '+escHtml(nr.summary)+'</div>'+
+      renderAiMd(nr.text);
     $('aiActions').classList.add('on');
     renderAiHistory();
   }
   function renderAiHistory(){
-    var list=loadReports(), box=$('aiHistList');
+    var list=loadReports(), box=$('aiHistList'), cnt=$('aiHistCnt');
+    cnt.textContent=list.length?('총 '+list.length+'건'):'';
     if(!list.length){
-      box.innerHTML='<p class="hlp" style="margin:0">아직 저장된 AI 분석 기록이 없습니다. 위에서 분석을 실행하면 여기에 자동 보관됩니다.</p>';
+      box.innerHTML='<p class="hlp" style="margin:0">아직 저장된 AI 분석 이력이 없습니다. 위에서 분석을 실행하면 날짜별 한 줄 요약으로 자동 저장됩니다.</p>';
       return;
     }
-    box.innerHTML=list.map(function(rep){
-      var isCur=curReport&&curReport.id===rep.id;
-      var prevTxt=String(rep.text||'').replace(/[#>*_`]/g,'').replace(/\s+/g,' ').trim().slice(0,90);
-      return '<div class="bh-item'+(isCur?' cur':'')+'" data-rid="'+escHtml(rep.id)+'">'+
-        '<div class="bh-hd">'+
-          '<span>📌 '+escHtml(rep.period)+' <span style="font-weight:600;font-size:11.5px;color:var(--muted)">('+escHtml(rep.createdAt)+')</span></span>'+
-          '<button type="button" class="rh-del" data-del="'+escHtml(rep.id)+'">삭제</button>'+
-        '</div>'+
-        '<div class="rh-prev">'+escHtml(prevTxt)+'</div>'+
-      '</div>';
+    var groups=[], map={};
+    list.forEach(function(rep){
+      var dk=rep.dateKey||'unknown';
+      if(!map[dk]){map[dk]={dateKey:dk,items:[]};groups.push(map[dk]);}
+      map[dk].items.push(rep);
+    });
+    box.innerHTML=groups.map(function(g){
+      var rows=g.items.map(function(rep){
+        var isCur=curReport&&String(curReport.id)===String(rep.id);
+        var pShort=rep.period==='최근 7일'?'7일':rep.period.replace(/^\d{4}년\s*/,'');
+        return '<div class="rh-row'+(isCur?' cur':'')+'" data-rid="'+escHtml(rep.id)+'">'+
+          '<div class="rh-main">'+
+            '<span class="rh-tag">'+escHtml(pShort)+'</span>'+
+            '<span class="rh-sum">'+escHtml(rep.summary)+'</span>'+
+          '</div>'+
+          '<div class="rh-meta">'+
+            (rep.timeStr?'<span class="rh-time">'+escHtml(rep.timeStr)+'</span>':'')+
+            '<button type="button" class="rh-del" data-del="'+escHtml(rep.id)+'" aria-label="삭제">✕</button>'+
+          '</div>'+
+        '</div>';
+      }).join('');
+      return '<div class="rh-grp"><div class="rh-date">📅 '+escHtml(dateHeading(g.dateKey))+'</div>'+rows+'</div>';
     }).join('');
-    box.querySelectorAll('.bh-item').forEach(function(el){
+
+    box.querySelectorAll('.rh-row').forEach(function(el){
       el.onclick=function(e){
         if(e.target&&e.target.getAttribute('data-del'))return;
         var rid=el.getAttribute('data-rid');
         var found=loadReports().filter(function(x){return String(x.id)===String(rid);})[0];
         if(found){
           showReport(found);
-          $('aiTopCard').scrollIntoView({behavior:'smooth',block:'start'});
+          $('aiOut').scrollIntoView({behavior:'smooth',block:'start'});
         }
       };
     });
@@ -464,10 +560,12 @@ body.dark .ai-b{color:var(--pri)}
         var next=loadReports().filter(function(x){return String(x.id)!==String(rid);});
         saveReports(next);
         if(curReport&&String(curReport.id)===String(rid)){
-          setAiStatus('선택한 분석 기록이 삭제되었습니다.');
+          if(next.length)showReport(next[0]);
+          else setAiStatus('선택한 분석 이력이 삭제되었습니다.');
+        }else{
+          renderAiHistory();
         }
-        renderAiHistory();
-        toast('분석 기록이 삭제되었습니다.');
+        toast('분석 이력이 삭제되었습니다.');
       };
     });
   }
@@ -483,31 +581,28 @@ body.dark .ai-b{color:var(--pri)}
     return out.length?out:[{t:'',b:false}];
   }
   function parseMdBlocks(md){
-    var lines=String(md||'').replace(/\r\n/g,'\n').split('\n'), blocks=[], bqBuf=[], olIdx=0;
+    var lines=String(md||'').replace(/\r\n/g,'\n').split('\n'), blocks=[], bqBuf=[];
     function flushBq(){if(bqBuf.length){blocks.push({type:'bq',lines:bqBuf.slice()});bqBuf=[];}}
     lines.forEach(function(raw){
       var t=raw.trim();
-      if(!t){flushBq();olIdx=0;return;}
+      if(!t){flushBq();return;}
       var bq=t.match(/^>\s?(.*)$/);
-      if(bq){olIdx=0;bqBuf.push(parseRuns(bq[1]));return;}
+      if(bq){bqBuf.push(parseRuns(bq[1]));return;}
       flushBq();
-      if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)){olIdx=0;if(blocks.length)blocks.push({type:'hr'});return;}
+      if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)){if(blocks.length)blocks.push({type:'hr'});return;}
       var hm=t.match(/^#{1,4}\s+(.*)$/);
-      if(hm){olIdx=0;blocks.push({type:'h',text:hm[1].replace(/\*\*/g,'').trim()});return;}
+      if(hm){blocks.push({type:'h',text:hm[1].replace(/\*\*/g,'').trim()});return;}
       var um=raw.match(/^(\s*)[-*•]\s+(.*)$/);
       if(um){
-        olIdx=0;
         var isSub=um[1].length>=2||um[1].indexOf('\t')>-1;
         blocks.push({type:'li',sub:isSub,bullet:isSub?'◦':'•',runs:parseRuns(um[2])});
         return;
       }
       var om=raw.match(/^(\s*)(\d+)\.\s+(.*)$/);
       if(om){
-        olIdx++;
         blocks.push({type:'li',sub:false,bullet:om[2]+'.',runs:parseRuns(om[3])});
         return;
       }
-      olIdx=0;
       blocks.push({type:'p',runs:parseRuns(t)});
     });
     flushBq();
@@ -563,8 +658,10 @@ body.dark .ai-b{color:var(--pri)}
       return lines.length?lines:[[]];
     }
 
+    var sumLines=wrapRuns([{t:'📌 '+rep.summary,b:true}],CW-28,18);
+    var sumH=14+sumLines.length*26+12;
     var blocks=parseMdBlocks(rep.text), items=[], y=PAD+CPAD;
-    var headH=84;
+    var headH=84+sumH+14;
     y+=headH;
     blocks.forEach(function(bl){
       if(bl.type==='hr'){
@@ -612,19 +709,6 @@ body.dark .ai-b{color:var(--pri)}
     ctx.fillStyle=pal.card;ctx.fill();
     ctx.strokeStyle=pal.bd;ctx.lineWidth=1.5;ctx.stroke();
 
-    var hx=PAD+CPAD, hy=PAD+CPAD;
-    setF(true,23);ctx.fillStyle=pal.txt;
-    ctx.fillText('📅 성호의 목표 캘린더 · AI 분석 리포트',hx,hy);
-    var badgeTxt='🤖 '+rep.period+'  |  '+rep.createdAt+'  |  '+rep.model;
-    setF(true,13.5);
-    var bw=Math.min(CW,ctx.measureText(badgeTxt).width+24);
-    rRect(ctx,hx,hy+36,bw,30,15);
-    ctx.fillStyle=pal.priS;ctx.fill();
-    ctx.strokeStyle=pal.pri;ctx.lineWidth=1;ctx.stroke();
-    ctx.fillStyle=pal.pri;ctx.fillText(badgeTxt,hx+12,hy+44);
-    ctx.beginPath();ctx.moveTo(hx,hy+headH-8);ctx.lineTo(hx+CW,hy+headH-8);
-    ctx.strokeStyle=pal.bd;ctx.lineWidth=1;ctx.stroke();
-
     function drawLines(lines,x,startY,sz,lh,boldCol,defCol){
       lines.forEach(function(ln,li){
         var cx=x, ly=startY+li*lh;
@@ -636,6 +720,23 @@ body.dark .ai-b{color:var(--pri)}
         });
       });
     }
+
+    var hx=PAD+CPAD, hy=PAD+CPAD;
+    setF(true,23);ctx.fillStyle=pal.txt;
+    ctx.fillText('📅 성호의 목표 캘린더 · AI 분석 리포트',hx,hy);
+    var badgeTxt='🤖 '+rep.period+'  |  '+rep.createdAt+'  |  '+rep.model;
+    setF(true,13.5);
+    var bw=Math.min(CW,ctx.measureText(badgeTxt).width+24);
+    rRect(ctx,hx,hy+36,bw,30,15);
+    ctx.fillStyle=pal.priS;ctx.fill();
+    ctx.strokeStyle=pal.pri;ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=pal.pri;ctx.fillText(badgeTxt,hx+12,hy+44);
+
+    var sy=hy+78;
+    rRect(ctx,hx,sy,CW,sumH,12);
+    ctx.fillStyle=pal.sub;ctx.fill();
+    ctx.strokeStyle=pal.bd;ctx.lineWidth=1;ctx.stroke();
+    drawLines(sumLines,hx+14,sy+13,18,26,pal.txt,pal.txt);
 
     items.forEach(function(it){
       if(it.type==='hr'){
@@ -669,7 +770,7 @@ body.dark .ai-b{color:var(--pri)}
     setF(false,13);ctx.fillStyle=pal.muted;
     ctx.fillText('성호의 목표 캘린더 · 2027 건강·습관 리포트',hx,y+24);
 
-    var fname='성호_AI분석_'+fileStamp()+'.png';
+    var fname='성호_AI분석_'+(rep.dateKey||fileStamp())+'.png';
     if(cv.toBlob){
       cv.toBlob(function(blob){
         if(!blob){toast('이미지 생성에 실패했습니다.');return;}
@@ -972,7 +1073,8 @@ body.dark .ai-b{color:var(--pri)}
       '나는 먹는 것과 술을 정말 좋아하는 편이지만, 2027년부터는 진짜로 건강과 생활 습관을 바꾸고 싶어.\n'+
       '뻔하고 두루뭉술한 칭찬이나 가벼운 위로 대신, 엄격하면서도 진심으로 나를 아끼는 건강 코치이자 심리 분석가 관점에서 아래 규칙대로 한국어로 분석해 줘.\n\n'+
       '[작성 규칙]\n'+
-      '- 반드시 아래 5개 섹션 제목을 `### ` 형식으로 그대로 사용해 줘.\n'+
+      '- 응답의 맨 첫 줄은 반드시 `한줄요약: ` 으로 시작해서 이번 분석의 핵심 주제와 문제점을 25자 이내의 임팩트 있는 한 줄 제목으로 작성해 줘. (예: `한줄요약: 5일 연속 과음 경고, 평일 금주 루틴 필수`)\n'+
+      '- 그다음 반드시 아래 5개 섹션 제목을 `### ` 형식으로 그대로 사용해 줘.\n'+
       '- 각 항목은 `- ` 불릿 목록과 `**핵심 키워드**` 강조를 활용해 모바일에서 한눈에 깔끔하게 읽히도록 짧고 명확하게 정리해 줘.\n'+
       '- 잘한 점은 짧게 인정하되, 안 좋은 습관과 문제점은 내 실제 기록 수치를 근거로 진지하고 냉정하게 짚어 줘.\n'+
       '- 마지막 의지력 다짐과 뼈 있는 교훈은 반드시 `> ` 인용구 형식으로 작성해 줘.\n\n'+
@@ -1035,7 +1137,11 @@ body.dark .ai-b{color:var(--pri)}
       $('tab-'+t).classList.add('on');
       if(t==='stats')renderStats();
       if(t==='body')renderBody();
-      if(t==='ai')renderAiHistory();
+      if(t==='ai'){
+        var list=loadReports();
+        if(!curReport&&list.length)showReport(list[0]);
+        else renderAiHistory();
+      }
     };
   });
   $('prevBtn').onclick=function(){vm--;if(vm<0){vm=11;vy--;}renderCal();};
@@ -1155,12 +1261,22 @@ body.dark .ai-b{color:var(--pri)}
     setAiStatus('🤖 '+AI_MODELS[0]+' 모델로 분석을 시작합니다...');
     callGemini(k,p,AI_MODELS,0)
       .then(function(res){
-        var rep={id:String(Date.now()),createdAt:nowStamp(),period:pLabel,model:res.model,text:res.text};
+        var mt=nowMeta(), parsed=extractSummaryAndBody(res.text);
+        var rep={
+          id:String(Date.now()),
+          dateKey:mt.dateKey,
+          timeStr:mt.timeStr,
+          createdAt:mt.createdAt,
+          period:pLabel,
+          model:res.model,
+          summary:parsed.summary,
+          text:parsed.body
+        };
         var arr=loadReports();
         arr.unshift(rep);
         saveReports(arr);
         showReport(rep);
-        toast('분석 완료! 보관함에 자동 저장되었습니다.');
+        toast('분석 완료! 날짜별 이력에 저장되었습니다.');
         btn.disabled=false;
       })
       .catch(function(err){
@@ -1169,20 +1285,20 @@ body.dark .ai-b{color:var(--pri)}
       });
   };
   $('saveAiImgBtn').onclick=function(){
-    if(!curReport)return toast('먼저 AI 분석을 실행하거나 보관함에서 선택해 주세요.');
+    if(!curReport)return toast('먼저 AI 분석을 실행하거나 이력에서 선택해 주세요.');
     try{exportReportPng(curReport);}catch(err){toast('이미지 저장 중 오류: '+err.message);}
   };
   $('saveAiTxtBtn').onclick=function(){
-    if(!curReport)return toast('먼저 AI 분석을 실행하거나 보관함에서 선택해 주세요.');
-    var body='[성호의 목표 캘린더 · AI 분석 리포트]\n기간: '+curReport.period+'\n생성일: '+curReport.createdAt+'\n모델: '+curReport.model+'\n\n'+curReport.text;
+    if(!curReport)return toast('먼저 AI 분석을 실행하거나 이력에서 선택해 주세요.');
+    var body='[성호의 목표 캘린더 · AI 분석 리포트]\n요약: '+curReport.summary+'\n기간: '+curReport.period+'\n생성일: '+curReport.createdAt+'\n모델: '+curReport.model+'\n\n'+curReport.text;
     var blob=new Blob([body],{type:'text/plain;charset=utf-8'}), url=URL.createObjectURL(blob), a=document.createElement('a');
-    a.href=url;a.download='성호_AI분석_'+fileStamp()+'.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    a.href=url;a.download='성호_AI분석_'+(curReport.dateKey||fileStamp())+'.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(function(){URL.revokeObjectURL(url);},2000);
     toast('텍스트 파일이 저장되었습니다.');
   };
   $('copyAiResBtn').onclick=function(){
-    if(!curReport)return toast('먼저 AI 분석을 실행하거나 보관함에서 선택해 주세요.');
-    var txt='[성호의 목표 캘린더 · '+curReport.period+' AI 분석 ('+curReport.createdAt+')]\n\n'+curReport.text;
+    if(!curReport)return toast('먼저 AI 분석을 실행하거나 이력에서 선택해 주세요.');
+    var txt='[성호의 목표 캘린더 · '+curReport.period+' AI 분석 ('+curReport.createdAt+')]\n📌 '+curReport.summary+'\n\n'+curReport.text;
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){toast('분석 내용이 복사되었습니다.');},function(){toast('복사에 실패했습니다. 텍스트 저장을 이용해 주세요.');});
     }else{toast('복사를 지원하지 않는 브라우저입니다. 텍스트 저장을 이용해 주세요.');}
@@ -1211,14 +1327,17 @@ body.dark .ai-b{color:var(--pri)}
         }else{
           save(d);
         }
-        renderCal();renderBody();renderAiHistory();toast('복원 완료');
+        renderCal();renderBody();
+        var list=loadReports();
+        if(list.length)showReport(list[0]);else renderAiHistory();
+        toast('복원 완료');
       }catch(err){toast('올바른 백업 파일이 아닙니다.');}
     };
     rd.readAsText(f);
     e.target.value='';
   };
   $('resetBtn').onclick=function(){
-    if(confirm('모든 일별 기록, 주간 체성분, 저장된 AI 분석 보관함을 삭제할까요?')){
+    if(confirm('모든 일별 기록, 주간 체성분, 저장된 AI 분석 이력을 삭제할까요?')){
       localStorage.removeItem(SKEY);localStorage.removeItem(BKEY);localStorage.removeItem(RKEY);
       setAiStatus('모든 기록이 초기화되었습니다.');
       renderCal();renderBody();renderStats();renderAiHistory();toast('초기화되었습니다.');
@@ -1228,7 +1347,9 @@ body.dark .ai-b{color:var(--pri)}
   try{
     if(localStorage.getItem(TKEY)==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀️';}
     renderCal();
-    renderAiHistory();
+    var initReps=loadReports();
+    if(initReps.length)showReport(initReps[0]);
+    else renderAiHistory();
   }catch(err){
     $('calGrid').innerHTML='<div style="grid-column:1/-1;color:red;font-size:13px">오류: '+err.message+'</div>';
   }
