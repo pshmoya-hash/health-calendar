@@ -76,6 +76,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .btn{padding:13px 14px;border-radius:14px;border:none;font-size:15px;font-weight:800;cursor:pointer;width:100%}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.p{background:var(--pri);color:#fff}.btn.d{background:var(--red-s);color:var(--red);border:1px solid var(--red)}.btn.s{background:var(--sub);color:var(--txt);border:1px solid var(--bd)}
+.btn.a{background:var(--pri-s);color:var(--pri-d);border:1.5px solid var(--pri)}
+body.dark .btn.a{color:var(--pri)}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sbox{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:12px}
 .sbox .lb{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}.sbox .vl{font-size:19px;font-weight:800}
@@ -87,7 +89,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .bfield .inp{margin-top:0;background:var(--sub);font-weight:700}
 .bh-item{background:var(--sub);border:1px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer}
 .bh-item.cur{border-color:var(--pri);background:var(--pri-s)}
-.bh-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin-bottom:6px}
+.bh-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;margin-bottom:6px;gap:8px}
 .bh-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px}
 .bh-v{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}
 .bh-v .k{color:var(--muted);font-size:11px;font-weight:700}.bh-v .n{font-size:13.5px;font-weight:800;margin-top:2px}
@@ -95,6 +97,7 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo"
 .diff.up{color:var(--red)}.diff.dn{color:var(--blu)}.diff.ok{color:var(--pri-d)}
 .aibox{margin-top:14px;background:var(--sub);border:1px solid var(--bd);border-radius:16px;padding:16px;font-size:14px;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
 .ai-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--pri-s);color:var(--pri-d);border:1px solid var(--pri);margin-bottom:12px}
+body.dark .ai-badge{color:var(--pri)}
 .ai-h{font-size:14.5px;font-weight:800;color:var(--txt);margin:16px 0 8px;padding:8px 11px;border-left:4px solid var(--pri);background:var(--card);border-radius:0 10px 10px 0;border-top:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
 .ai-h:first-of-type{margin-top:4px}
 .ai-p{margin:0 0 9px;color:var(--txt)}
@@ -108,6 +111,12 @@ body.dark .ai-b{color:var(--pri)}
 .ai-hr{border:none;border-top:1px solid var(--bd);margin:14px 0}
 .ai-raw{white-space:pre-wrap;margin:0;font-size:13.5px;line-height:1.68;color:var(--muted)}
 .aibox code{background:var(--card);border:1px solid var(--bd);padding:1px 5px;border-radius:6px;font-size:12.5px}
+.ai-acts{display:none;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.ai-acts.on{display:grid}
+.ai-acts .full{grid-column:1 / -1}
+.ai-acts .btn{padding:11px 10px;font-size:13.5px;border-radius:12px}
+.rh-del{border:1px solid var(--bd);background:var(--card);color:var(--muted);border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:700;cursor:pointer;flex-shrink:0}
+.rh-prev{font-size:12px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .st{font-size:16px;font-weight:800;margin:0 0 12px}.hlp{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translateX(-50%) translateY(20px);background:rgba(15,23,42,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -186,7 +195,7 @@ body.dark .ai-b{color:var(--pri)}
   </section>
 
   <section id="tab-ai" class="tab">
-    <div class="card">
+    <div class="card" id="aiTopCard">
       <h2 class="st">🤖 제미나이 AI 건강·심리 분석</h2>
       <div class="seg" style="margin-bottom:12px">
         <button class="sbtn g" id="aiWeekBtn">최근 7일 분석</button>
@@ -196,8 +205,18 @@ body.dark .ai-b{color:var(--pri)}
         <button class="btn p" id="runAiBtn">✨ 원클릭 AI 분석 실행</button>
         <button class="btn s" id="copyPromptBtn">📋 분석용 프롬프트 복사 (제미나이 프로용)</button>
       </div>
-      <p class="hlp">원클릭 분석은 서버가 혼잡할 경우 다른 무료 모델로 자동 전환해 재시도합니다. 제미나이 프로 앱에서 분석받으려면 프롬프트 복사 버튼을 누른 뒤 채팅창에 붙여넣으세요.</p>
+      <p class="hlp">원클릭 분석 결과는 아래 보관함에 자동 저장되며, 이미지나 텍스트 파일로 폰에 바로 저장할 수 있습니다.</p>
       <div class="aibox" id="aiOut"><div class="ai-raw">분석 버튼을 누르면 지금까지의 데이터를 바탕으로 음주·식단·체성분·자유 메모를 심층 분석하고, 2027년 변화를 위한 냉정한 쓴소리와 현실적인 개선 팁, 의지력 조언을 깔끔하게 정리해 드립니다.</div></div>
+      <div class="ai-acts" id="aiActions">
+        <button type="button" class="btn a full" id="saveAiImgBtn">🖼️ 분석 결과 이미지로 저장 (.png)</button>
+        <button type="button" class="btn s" id="saveAiTxtBtn">📄 텍스트 저장 (.txt)</button>
+        <button type="button" class="btn s" id="copyAiResBtn">📋 내용 복사</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="st">🗂️ 저장된 AI 분석 보관함</h2>
+      <div class="blist" id="aiHistList"></div>
     </div>
   </section>
 
@@ -330,7 +349,7 @@ body.dark .ai-b{color:var(--pri)}
 
 <script>
 (function(){
-  var SKEY='seongho_health_calendar_v2', BKEY='seongho_body_weekly_v1', AKEY='seongho_gemini_api_key', TKEY='seongho_calendar_theme';
+  var SKEY='seongho_health_calendar_v2', BKEY='seongho_body_weekly_v1', AKEY='seongho_gemini_api_key', TKEY='seongho_calendar_theme', RKEY='seongho_ai_reports_v1';
   var AI_MODELS=['gemini-2.5-flash','gemini-2.5-flash-lite','gemini-flash-latest','gemini-flash-lite-latest','gemini-2.0-flash'];
   var DRINKS=[
     {k:'soju360',l:'소주(360ml)',e:'🍶',c:'',ml:360,w:1},
@@ -348,8 +367,16 @@ body.dark .ai-b{color:var(--pri)}
   var $=function(id){return document.getElementById(id);};
   var r1=function(n){return Math.round((Number(n)||0)*10)/10;};
   var fmt=function(y,m,d){return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');};
-  var now=new Date(), vy=now.getFullYear(), vm=now.getMonth(), selDate=null, stMode='month', aiMode='week', tmr;
+  var now=new Date(), vy=now.getFullYear(), vm=now.getMonth(), selDate=null, stMode='month', aiMode='week', curReport=null, tmr;
 
+  function nowStamp(){
+    var d=new Date();
+    return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  }
+  function fileStamp(){
+    var d=new Date();
+    return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');
+  }
   function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function inlMd(s){
     return escHtml(s)
@@ -388,7 +415,275 @@ body.dark .ai-b{color:var(--pri)}
     closeList();closeBq();
     return html.join('');
   }
-  function setAiStatus(msg){$('aiOut').innerHTML='<div class="ai-raw">'+escHtml(msg)+'</div>';}
+  function setAiStatus(msg){
+    curReport=null;
+    $('aiActions').classList.remove('on');
+    $('aiOut').innerHTML='<div class="ai-raw">'+escHtml(msg)+'</div>';
+  }
+
+  function loadReports(){try{var a=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}}
+  function saveReports(arr){try{localStorage.setItem(RKEY,JSON.stringify(arr.slice(0,30)));}catch(e){}}
+  function showReport(rep){
+    curReport=rep;
+    $('aiOut').innerHTML='<div class="ai-badge">🤖 '+escHtml(rep.period)+' · '+escHtml(rep.createdAt)+' · '+escHtml(rep.model)+'</div>'+renderAiMd(rep.text);
+    $('aiActions').classList.add('on');
+    renderAiHistory();
+  }
+  function renderAiHistory(){
+    var list=loadReports(), box=$('aiHistList');
+    if(!list.length){
+      box.innerHTML='<p class="hlp" style="margin:0">아직 저장된 AI 분석 기록이 없습니다. 위에서 분석을 실행하면 여기에 자동 보관됩니다.</p>';
+      return;
+    }
+    box.innerHTML=list.map(function(rep){
+      var isCur=curReport&&curReport.id===rep.id;
+      var prevTxt=String(rep.text||'').replace(/[#>*_`]/g,'').replace(/\s+/g,' ').trim().slice(0,90);
+      return '<div class="bh-item'+(isCur?' cur':'')+'" data-rid="'+escHtml(rep.id)+'">'+
+        '<div class="bh-hd">'+
+          '<span>📌 '+escHtml(rep.period)+' <span style="font-weight:600;font-size:11.5px;color:var(--muted)">('+escHtml(rep.createdAt)+')</span></span>'+
+          '<button type="button" class="rh-del" data-del="'+escHtml(rep.id)+'">삭제</button>'+
+        '</div>'+
+        '<div class="rh-prev">'+escHtml(prevTxt)+'</div>'+
+      '</div>';
+    }).join('');
+    box.querySelectorAll('.bh-item').forEach(function(el){
+      el.onclick=function(e){
+        if(e.target&&e.target.getAttribute('data-del'))return;
+        var rid=el.getAttribute('data-rid');
+        var found=loadReports().filter(function(x){return String(x.id)===String(rid);})[0];
+        if(found){
+          showReport(found);
+          $('aiTopCard').scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      };
+    });
+    box.querySelectorAll('.rh-del').forEach(function(btn){
+      btn.onclick=function(e){
+        e.stopPropagation();
+        var rid=btn.getAttribute('data-del');
+        var next=loadReports().filter(function(x){return String(x.id)!==String(rid);});
+        saveReports(next);
+        if(curReport&&String(curReport.id)===String(rid)){
+          setAiStatus('선택한 분석 기록이 삭제되었습니다.');
+        }
+        renderAiHistory();
+        toast('분석 기록이 삭제되었습니다.');
+      };
+    });
+  }
+
+  function parseRuns(str){
+    var out=[], re=/\*\*(.+?)\*\*|`([^`]+)`/g, last=0, m;
+    while((m=re.exec(str))!==null){
+      if(m.index>last)out.push({t:str.slice(last,m.index),b:false});
+      out.push({t:m[1]||m[2],b:true});
+      last=re.lastIndex;
+    }
+    if(last<str.length)out.push({t:str.slice(last),b:false});
+    return out.length?out:[{t:'',b:false}];
+  }
+  function parseMdBlocks(md){
+    var lines=String(md||'').replace(/\r\n/g,'\n').split('\n'), blocks=[], bqBuf=[], olIdx=0;
+    function flushBq(){if(bqBuf.length){blocks.push({type:'bq',lines:bqBuf.slice()});bqBuf=[];}}
+    lines.forEach(function(raw){
+      var t=raw.trim();
+      if(!t){flushBq();olIdx=0;return;}
+      var bq=t.match(/^>\s?(.*)$/);
+      if(bq){olIdx=0;bqBuf.push(parseRuns(bq[1]));return;}
+      flushBq();
+      if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)){olIdx=0;if(blocks.length)blocks.push({type:'hr'});return;}
+      var hm=t.match(/^#{1,4}\s+(.*)$/);
+      if(hm){olIdx=0;blocks.push({type:'h',text:hm[1].replace(/\*\*/g,'').trim()});return;}
+      var um=raw.match(/^(\s*)[-*•]\s+(.*)$/);
+      if(um){
+        olIdx=0;
+        var isSub=um[1].length>=2||um[1].indexOf('\t')>-1;
+        blocks.push({type:'li',sub:isSub,bullet:isSub?'◦':'•',runs:parseRuns(um[2])});
+        return;
+      }
+      var om=raw.match(/^(\s*)(\d+)\.\s+(.*)$/);
+      if(om){
+        olIdx++;
+        blocks.push({type:'li',sub:false,bullet:om[2]+'.',runs:parseRuns(om[3])});
+        return;
+      }
+      olIdx=0;
+      blocks.push({type:'p',runs:parseRuns(t)});
+    });
+    flushBq();
+    return blocks;
+  }
+  function rRect(ctx,x,y,w,h,r){
+    var rr=Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+rr,y);
+    ctx.arcTo(x+w,y,x+w,y+h,rr);
+    ctx.arcTo(x+w,y+h,x,y+h,rr);
+    ctx.arcTo(x,y+h,x,y,rr);
+    ctx.arcTo(x,y,x+w,y,rr);
+    ctx.closePath();
+  }
+  function exportReportPng(rep){
+    var dark=document.body.classList.contains('dark');
+    var pal=dark
+      ?{bg:'#0f172a',card:'#1e293b',sub:'#0f172a',txt:'#f1f5f9',muted:'#94a3b8',bd:'#334155',pri:'#34d399',priS:'rgba(16,185,129,0.18)',org:'#fb923c',orgS:'rgba(249,115,22,0.16)'}
+      :{bg:'#f3f6f9',card:'#ffffff',sub:'#f8fafc',txt:'#111827',muted:'#64748b',bd:'#e2e8f0',pri:'#059669',priS:'#ecfdf5',org:'#ea580c',orgS:'#fff7ed'};
+    var FONT='-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+    var W=780, PAD=26, CPAD=28, CW=W-PAD*2-CPAD*2;
+    var cv=document.createElement('canvas'), ctx=cv.getContext('2d');
+
+    function setF(bold,sz){ctx.font=(bold?'800 ':'500 ')+sz+'px '+FONT;}
+    function wrapRuns(runs,maxW,sz){
+      var lines=[], cur=[], curW=0;
+      runs.forEach(function(r){
+        var toks=String(r.t||'').split(/(\s+)/);
+        toks.forEach(function(tok){
+          if(!tok)return;
+          setF(r.b,sz);
+          var tw=ctx.measureText(tok).width;
+          if(curW+tw>maxW){
+            if(cur.length){
+              lines.push(cur);cur=[];curW=0;
+              if(/^\s+$/.test(tok))return;
+            }
+            if(tw>maxW){
+              var chs=Array.from(tok);
+              chs.forEach(function(ch){
+                var cw=ctx.measureText(ch).width;
+                if(curW+cw>maxW&&cur.length){lines.push(cur);cur=[];curW=0;}
+                cur.push({t:ch,b:r.b,w:cw});curW+=cw;
+              });
+              return;
+            }
+          }
+          cur.push({t:tok,b:r.b,w:tw});curW+=tw;
+        });
+      });
+      if(cur.length)lines.push(cur);
+      return lines.length?lines:[[]];
+    }
+
+    var blocks=parseMdBlocks(rep.text), items=[], y=PAD+CPAD;
+    var headH=84;
+    y+=headH;
+    blocks.forEach(function(bl){
+      if(bl.type==='hr'){
+        items.push({type:'hr',y:y+10,h:20});y+=22;
+      }else if(bl.type==='h'){
+        var hLines=wrapRuns([{t:bl.text,b:true}],CW-30,19);
+        var hh=16+hLines.length*27+14;
+        y+=14;
+        items.push({type:'h',y:y,h:hh,lines:hLines});
+        y+=hh+10;
+      }else if(bl.type==='li'){
+        var ind=bl.sub?34:16, bGap=bl.bullet.length>1?28:18;
+        var lLines=wrapRuns(bl.runs,CW-ind-bGap,bl.sub?16:17);
+        var lh=lLines.length*(bl.sub?26:28)+6;
+        items.push({type:'li',y:y,h:lh,ind:ind,bGap:bGap,bullet:bl.bullet,sz:bl.sub?16:17,lh:bl.sub?26:28,lines:lLines});
+        y+=lh;
+      }else if(bl.type==='bq'){
+        var bqLines=[];
+        bl.lines.forEach(function(runs){
+          wrapRuns(runs,CW-38,16.5).forEach(function(ln){bqLines.push(ln);});
+        });
+        var bh=18+bqLines.length*27+16;
+        y+=10;
+        items.push({type:'bq',y:y,h:bh,lines:bqLines});
+        y+=bh+10;
+      }else{
+        var pLines=wrapRuns(bl.runs,CW,17);
+        var ph=pLines.length*28+10;
+        items.push({type:'p',y:y,h:ph,lines:pLines});
+        y+=ph;
+      }
+    });
+    var footH=44;
+    var H=y+footH+CPAD+PAD;
+    var sc=H>5500?1.5:2;
+    if(H*sc>11000)sc=1;
+    cv.width=Math.round(W*sc);
+    cv.height=Math.round(H*sc);
+    ctx.scale(sc,sc);
+    ctx.textBaseline='top';
+
+    ctx.fillStyle=pal.bg;
+    ctx.fillRect(0,0,W,H);
+    rRect(ctx,PAD,PAD,W-PAD*2,H-PAD*2,22);
+    ctx.fillStyle=pal.card;ctx.fill();
+    ctx.strokeStyle=pal.bd;ctx.lineWidth=1.5;ctx.stroke();
+
+    var hx=PAD+CPAD, hy=PAD+CPAD;
+    setF(true,23);ctx.fillStyle=pal.txt;
+    ctx.fillText('📅 성호의 목표 캘린더 · AI 분석 리포트',hx,hy);
+    var badgeTxt='🤖 '+rep.period+'  |  '+rep.createdAt+'  |  '+rep.model;
+    setF(true,13.5);
+    var bw=Math.min(CW,ctx.measureText(badgeTxt).width+24);
+    rRect(ctx,hx,hy+36,bw,30,15);
+    ctx.fillStyle=pal.priS;ctx.fill();
+    ctx.strokeStyle=pal.pri;ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle=pal.pri;ctx.fillText(badgeTxt,hx+12,hy+44);
+    ctx.beginPath();ctx.moveTo(hx,hy+headH-8);ctx.lineTo(hx+CW,hy+headH-8);
+    ctx.strokeStyle=pal.bd;ctx.lineWidth=1;ctx.stroke();
+
+    function drawLines(lines,x,startY,sz,lh,boldCol,defCol){
+      lines.forEach(function(ln,li){
+        var cx=x, ly=startY+li*lh;
+        ln.forEach(function(seg){
+          setF(seg.b,sz);
+          ctx.fillStyle=seg.b?boldCol:defCol;
+          ctx.fillText(seg.t,cx,ly);
+          cx+=seg.w;
+        });
+      });
+    }
+
+    items.forEach(function(it){
+      if(it.type==='hr'){
+        ctx.beginPath();ctx.moveTo(hx,it.y);ctx.lineTo(hx+CW,it.y);
+        ctx.strokeStyle=pal.bd;ctx.lineWidth=1;ctx.stroke();
+      }else if(it.type==='h'){
+        rRect(ctx,hx,it.y,CW,it.h,12);
+        ctx.fillStyle=pal.sub;ctx.fill();
+        ctx.strokeStyle=pal.bd;ctx.lineWidth=1;ctx.stroke();
+        rRect(ctx,hx,it.y,6,it.h,3);
+        ctx.fillStyle=pal.pri;ctx.fill();
+        drawLines(it.lines,hx+18,it.y+15,19,27,pal.txt,pal.txt);
+      }else if(it.type==='li'){
+        setF(true,it.sz);ctx.fillStyle=pal.pri;
+        ctx.fillText(it.bullet,hx+it.ind,it.y);
+        drawLines(it.lines,hx+it.ind+it.bGap,it.y,it.sz,it.lh,pal.pri,pal.txt);
+      }else if(it.type==='bq'){
+        rRect(ctx,hx,it.y,CW,it.h,14);
+        ctx.fillStyle=pal.orgS;ctx.fill();
+        ctx.strokeStyle=pal.org;ctx.lineWidth=1.2;ctx.stroke();
+        rRect(ctx,hx,it.y,6,it.h,3);
+        ctx.fillStyle=pal.org;ctx.fill();
+        drawLines(it.lines,hx+20,it.y+17,16.5,27,pal.org,pal.txt);
+      }else if(it.type==='p'){
+        drawLines(it.lines,hx,it.y,17,28,pal.pri,pal.txt);
+      }
+    });
+
+    ctx.beginPath();ctx.moveTo(hx,y+12);ctx.lineTo(hx+CW,y+12);
+    ctx.strokeStyle=pal.bd;ctx.lineWidth=1;ctx.stroke();
+    setF(false,13);ctx.fillStyle=pal.muted;
+    ctx.fillText('성호의 목표 캘린더 · 2027 건강·습관 리포트',hx,y+24);
+
+    var fname='성호_AI분석_'+fileStamp()+'.png';
+    if(cv.toBlob){
+      cv.toBlob(function(blob){
+        if(!blob){toast('이미지 생성에 실패했습니다.');return;}
+        var url=URL.createObjectURL(blob), a=document.createElement('a');
+        a.href=url;a.download=fname;document.body.appendChild(a);a.click();document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(url);},2000);
+        toast('분석 리포트 이미지가 저장되었습니다.');
+      },'image/png');
+    }else{
+      var a=document.createElement('a');
+      a.href=cv.toDataURL('image/png');a.download=fname;a.click();
+      toast('분석 리포트 이미지가 저장되었습니다.');
+    }
+  }
 
   function getMonday(d){
     var day=d.getDay(), diff=(day===0?-6:1-day);
@@ -565,7 +860,7 @@ body.dark .ai-b{color:var(--pri)}
       '</div>';
     }).join('');
 
-    document.querySelectorAll('.bh-item').forEach(function(el){
+    document.querySelectorAll('#bodyList .bh-item').forEach(function(el){
       el.onclick=function(){
         var p=el.getAttribute('data-wk').split('-');
         curMon=new Date(+p[0],+p[1]-1,+p[2]);
@@ -640,10 +935,11 @@ body.dark .ai-b{color:var(--pri)}
     }
   }
 
+  function periodName(mode){return mode==='week'?'최근 7일':(vy+'년 '+(vm+1)+'월');}
   function makePrompt(){
     var arr=getPeriod(aiMode), bData=loadBody(), bKeys=Object.keys(bData).sort().slice(-6);
     if(!arr.length&&!bKeys.length)return null;
-    var pName=aiMode==='week'?'최근 7일':(vy+'년 '+(vm+1)+'월');
+    var pName=periodName(aiMode);
     var memoLines=[];
     var lines=arr.map(function(r){
       var tb=r.drinking?totB(r.drinks):0;
@@ -739,6 +1035,7 @@ body.dark .ai-b{color:var(--pri)}
       $('tab-'+t).classList.add('on');
       if(t==='stats')renderStats();
       if(t==='body')renderBody();
+      if(t==='ai')renderAiHistory();
     };
   });
   $('prevBtn').onclick=function(){vm--;if(vm<0){vm=11;vy--;}renderCal();};
@@ -853,12 +1150,17 @@ body.dark .ai-b{color:var(--pri)}
     var k='';try{k=localStorage.getItem(AKEY)||'';}catch(e){}
     if(!k)return toast('설정 탭에서 API 키를 먼저 저장하세요.');
     var p=makePrompt();if(!p)return toast('저장된 기록이 없습니다.');
-    var btn=$('runAiBtn');
+    var pLabel=periodName(aiMode), btn=$('runAiBtn');
     btn.disabled=true;
     setAiStatus('🤖 '+AI_MODELS[0]+' 모델로 분석을 시작합니다...');
     callGemini(k,p,AI_MODELS,0)
       .then(function(res){
-        $('aiOut').innerHTML='<div class="ai-badge">🤖 분석 모델: '+escHtml(res.model)+'</div>'+renderAiMd(res.text);
+        var rep={id:String(Date.now()),createdAt:nowStamp(),period:pLabel,model:res.model,text:res.text};
+        var arr=loadReports();
+        arr.unshift(rep);
+        saveReports(arr);
+        showReport(rep);
+        toast('분석 완료! 보관함에 자동 저장되었습니다.');
         btn.disabled=false;
       })
       .catch(function(err){
@@ -866,11 +1168,31 @@ body.dark .ai-b{color:var(--pri)}
         btn.disabled=false;
       });
   };
+  $('saveAiImgBtn').onclick=function(){
+    if(!curReport)return toast('먼저 AI 분석을 실행하거나 보관함에서 선택해 주세요.');
+    try{exportReportPng(curReport);}catch(err){toast('이미지 저장 중 오류: '+err.message);}
+  };
+  $('saveAiTxtBtn').onclick=function(){
+    if(!curReport)return toast('먼저 AI 분석을 실행하거나 보관함에서 선택해 주세요.');
+    var body='[성호의 목표 캘린더 · AI 분석 리포트]\n기간: '+curReport.period+'\n생성일: '+curReport.createdAt+'\n모델: '+curReport.model+'\n\n'+curReport.text;
+    var blob=new Blob([body],{type:'text/plain;charset=utf-8'}), url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url;a.download='성호_AI분석_'+fileStamp()+'.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+    toast('텍스트 파일이 저장되었습니다.');
+  };
+  $('copyAiResBtn').onclick=function(){
+    if(!curReport)return toast('먼저 AI 분석을 실행하거나 보관함에서 선택해 주세요.');
+    var txt='[성호의 목표 캘린더 · '+curReport.period+' AI 분석 ('+curReport.createdAt+')]\n\n'+curReport.text;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('분석 내용이 복사되었습니다.');},function(){toast('복사에 실패했습니다. 텍스트 저장을 이용해 주세요.');});
+    }else{toast('복사를 지원하지 않는 브라우저입니다. 텍스트 저장을 이용해 주세요.');}
+  };
+
   try{$('apiKeyInp').value=localStorage.getItem(AKEY)||'';}catch(e){}
   $('saveKeyBtn').onclick=function(){var v=$('apiKeyInp').value.trim();if(!v)return toast('API 키를 입력하세요.');localStorage.setItem(AKEY,v);toast('API 키가 저장되었습니다.');};
   $('clearKeyBtn').onclick=function(){localStorage.removeItem(AKEY);$('apiKeyInp').value='';toast('API 키가 삭제되었습니다.');};
   $('exportBtn').onclick=function(){
-    var payload={records:load(),bodyWeekly:loadBody()};
+    var payload={records:load(),bodyWeekly:loadBody(),aiReports:loadReports()};
     var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}), a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download='seongho-calendar-'+fmt(now.getFullYear(),now.getMonth(),now.getDate())+'.json';a.click();toast('백업 파일 저장됨');
   };
@@ -882,28 +1204,31 @@ body.dark .ai-b{color:var(--pri)}
       try{
         var d=JSON.parse(rd.result);
         if(typeof d!=='object'||Array.isArray(d))throw 0;
-        if(d.records||d.bodyWeekly){
+        if(d.records||d.bodyWeekly||d.aiReports){
           if(d.records)save(d.records);
           if(d.bodyWeekly)saveBody(d.bodyWeekly);
+          if(d.aiReports)saveReports(d.aiReports);
         }else{
           save(d);
         }
-        renderCal();renderBody();toast('복원 완료');
+        renderCal();renderBody();renderAiHistory();toast('복원 완료');
       }catch(err){toast('올바른 백업 파일이 아닙니다.');}
     };
     rd.readAsText(f);
     e.target.value='';
   };
   $('resetBtn').onclick=function(){
-    if(confirm('모든 일별 기록과 주간 체성분 기록을 삭제할까요?')){
-      localStorage.removeItem(SKEY);localStorage.removeItem(BKEY);
-      renderCal();renderBody();renderStats();toast('초기화되었습니다.');
+    if(confirm('모든 일별 기록, 주간 체성분, 저장된 AI 분석 보관함을 삭제할까요?')){
+      localStorage.removeItem(SKEY);localStorage.removeItem(BKEY);localStorage.removeItem(RKEY);
+      setAiStatus('모든 기록이 초기화되었습니다.');
+      renderCal();renderBody();renderStats();renderAiHistory();toast('초기화되었습니다.');
     }
   };
 
   try{
     if(localStorage.getItem(TKEY)==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀️';}
     renderCal();
+    renderAiHistory();
   }catch(err){
     $('calGrid').innerHTML='<div style="grid-column:1/-1;color:red;font-size:13px">오류: '+err.message+'</div>';
   }
